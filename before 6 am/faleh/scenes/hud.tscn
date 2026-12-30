@@ -1,0 +1,143 @@
+[gd_scene format=3 uid="uid://cxv3f2gsya3of"]
+
+[ext_resource type="Script" uid="uid://cp571ms7cntx6" path="res://faleh/scripts/HUD.cs" id="1_4u6kh"]
+
+[node name="HUD" type="CanvasLayer" unique_id=449491821 node_paths=PackedStringArray("ClockLabel", "MissionLabel", "PromptLabel", "WarningLabel", "BagWeightLabel", "HotbarContainer")]
+script = ExtResource("1_4u6kh")
+ClockLabel = NodePath("ClockLabel")
+MissionLabel = NodePath("MissionLabel")
+PromptLabel = NodePath("PromptLabel")
+WarningLabel = NodePath("WarningLabel")
+BagWeightLabel = NodePath("BagWeightLabel")
+HotbarContainer = NodePath("HotbarContainer")
+
+[node name="Crosshair" type="ColorRect" parent="." unique_id=1540189052]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -3.0
+offset_top = -3.0
+offset_right = 3.0
+offset_bottom = 3.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ClockLabel" type="Label" parent="." unique_id=553999252]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -70.0
+offset_top = 16.0
+offset_right = 70.0
+offset_bottom = 61.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 32
+text = "18:00"
+horizontal_alignment = 1
+
+[node name="MissionLabel" type="Label" parent="." unique_id=2124128774]
+offset_left = 20.0
+offset_top = 16.0
+offset_right = 89.0
+offset_bottom = 39.0
+text = "Misi : 0/0"
+
+[node name="BagWeightLabel" type="Label" parent="." unique_id=1037275866]
+offset_left = 20.0
+offset_top = 48.0
+offset_right = 119.0
+offset_bottom = 97.0
+text = "Kresek: 0\\10"
+
+[node name="PromptLabel" type="Label" parent="." unique_id=19724409]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -210.0
+offset_top = 26.0
+offset_right = 210.0
+offset_bottom = 56.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Tekan E untuk berinteraksi"
+horizontal_alignment = 1
+
+[node name="WarningLabel" type="Label" parent="." unique_id=41162545]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = -59.0
+offset_right = 250.0
+offset_bottom = -29.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.4, 0.4, 1)
+text = "Alat tidak cocok! Tidak bisa menggunakan alat ini!"
+horizontal_alignment = 1
+
+[node name="HotbarContainer" type="HBoxContainer" parent="." unique_id=951829948]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -258.0
+offset_top = -76.0
+offset_right = 258.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 6
+
+[node name="Slot1" type="ColorRect" parent="HotbarContainer" unique_id=1610207955]
+custom_minimum_size = Vector2(52, 52)
+layout_mode = 2
+color = Color(0.13335153, 0.13335153, 0.13335153, 0.78000003)
+
+[node name="Slot2" type="ColorRect" parent="HotbarContainer" unique_id=817735919]
+custom_minimum_size = Vector2(52, 52)
+layout_mode = 2
+color = Color(0.13335153, 0.13335153, 0.13335153, 0.78000003)
+
+[node name="Slot3" type="ColorRect" parent="HotbarContainer" unique_id=2032584191]
+custom_minimum_size = Vector2(52, 52)
+layout_mode = 2
+color = Color(0.13335153, 0.13335153, 0.13335153, 0.78000003)
+
+[node name="Slot4" type="ColorRect" parent="HotbarContainer" unique_id=1660909868]
+custom_minimum_size = Vector2(52, 52)
+layout_mode = 2
+color = Color(0.13335153, 0.13335153, 0.13335153, 0.78000003)
+
+[node name="Slot5" type="ColorRect" parent="HotbarContainer" unique_id=1130165873]
+custom_minimum_size = Vector2(52, 52)
+layout_mode = 2
+color = Color(0.13335153, 0.13335153, 0.13335153, 0.78000003)
+
+[node name="Slot6" type="ColorRect" parent="HotbarContainer" unique_id=708558895]
+custom_minimum_size = Vector2(52, 52)
+layout_mode = 2
+color = Color(0.13335153, 0.13335153, 0.13335153, 0.78000003)
+
+[node name="Slot7" type="ColorRect" parent="HotbarContainer" unique_id=282498575]
+custom_minimum_size = Vector2(52, 52)
+layout_mode = 2
+color = Color(0.13335153, 0.13335153, 0.13335153, 0.78000003)
+
+[node name="Slot8" type="ColorRect" parent="HotbarContainer" unique_id=1302003297]
+custom_minimum_size = Vector2(52, 52)
+layout_mode = 2
+color = Color(0.13335153, 0.13335153, 0.13335153, 0.78000003)
+
+[node name="Slot9" type="ColorRect" parent="HotbarContainer" unique_id=296712622]
+custom_minimum_size = Vector2(52, 52)
+layout_mode = 2
+color = Color(0.13335153, 0.13335153, 0.13335153, 0.78000003)
