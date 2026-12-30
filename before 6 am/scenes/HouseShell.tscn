@@ -1,31 +1,48 @@
 [gd_scene format=3 uid="uid://cepb8agcg2x6u"]
 
+[ext_resource type="Material" uid="uid://rar75astcb2u" path="res://assets/textures/mat_kayu_dinding.tres" id="1_6dwyd"]
+[ext_resource type="Material" path="res://assets/textures/mat_kayu_vertikal.tres" id="2_kayu_v"]
+[ext_resource type="Material" path="res://assets/textures/mat_batu_alam.tres" id="3_batu"]
+[ext_resource type="Material" path="res://assets/textures/mat_beton.tres" id="4_beton"]
+[ext_resource type="Material" path="res://assets/textures/mat_atap_metal.tres" id="5_atap"]
+[ext_resource type="Material" path="res://assets/textures/mat_kusen_hitam.tres" id="6_kusen"]
+[ext_resource type="Material" path="res://assets/textures/mat_kaca.tres" id="7_kaca"]
+[ext_resource type="PackedScene" uid="uid://cck8olp070o6n" path="res://assets/models/pintu.glb" id="8_pintu"]
+[ext_resource type="PackedScene" uid="uid://dpt4vcot3unkm" path="res://assets/models/pintu_kaca_gudang.glb" id="9_pintu_gudang"]
+[ext_resource type="PackedScene" uid="uid://c01j18y1ssv2j" path="res://assets/models/pintu_kamar_mandi.glb" id="10_pintu_km"]
+[ext_resource type="Material" path="res://assets/textures/mat_plafon_putih.tres" id="11_plafon"]
+
 [node name="HouseShell" type="Node3D" unique_id=658470622]
 
 [node name="LantaiUtama" type="CSGBox3D" parent="." unique_id=926265426]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, -0.1, 0)
 use_collision = true
 size = Vector3(8.9, 0.2, 10.8)
+material = ExtResource("4_beton")
 
 [node name="LantaiTeras" type="CSGBox3D" parent="." unique_id=1890564652]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, -0.1, 3.325)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, -0.1, 3.4250824)
 use_collision = true
-size = Vector3(3.7, 0.2, 5.75)
+size = Vector3(3.7, 0.2, 5.950165)
+material = ExtResource("4_beton")
 
 [node name="LantaiKamarDepan" type="CSGBox3D" parent="." unique_id=1010000027]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.762207, -0.1, 5.8)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.762207, -0.1, 5.901514)
 use_collision = true
-size = Vector3(4.375586, 0.2, 0.8)
+size = Vector3(4.375586, 0.2, 1.0030273)
+material = ExtResource("4_beton")
 
 [node name="LantaiGudang" type="CSGBox3D" parent="." unique_id=665105825]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, -0.1, -2.475)
 use_collision = true
 size = Vector3(3.7, 0.2, 5.85)
+material = ExtResource("4_beton")
 
 [node name="LantaiDepanPintu" type="CSGBox3D" parent="." unique_id=1010000030]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.552899, -0.1, 5.85)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6844265, -0.1, 5.85)
 use_collision = true
-size = Vector3(4.294202, 0.2, 1.1)
+size = Vector3(4.557257, 0.2, 1.1)
+material = ExtResource("4_beton")
 
 [node name="TembokRumah" type="CSGCombiner3D" parent="." unique_id=1010000099]
 use_collision = true
@@ -33,78 +50,107 @@ use_collision = true
 [node name="TembokKiri" type="CSGBox3D" parent="TembokRumah" unique_id=312101229]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.875, 1.5, 0)
 size = Vector3(0.15, 3, 10.8)
+material = ExtResource("1_6dwyd")
 
 [node name="SekatKananBelakang" type="CSGBox3D" parent="TembokRumah" unique_id=491812233]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.875, 1.5, -3.225)
 size = Vector3(0.15, 3, 4.35)
+material = ExtResource("1_6dwyd")
 
 [node name="SekatKananDepan" type="CSGBox3D" parent="TembokRumah" unique_id=1310793998]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.875, 1.5, 3.075)
 size = Vector3(0.15, 3, 6.25)
+material = ExtResource("1_6dwyd")
 
 [node name="AmbangPintuGudang" type="CSGBox3D" parent="TembokRumah" unique_id=481138589]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.875, 2.55, -0.55)
 size = Vector3(0.15, 0.9, 1)
+material = ExtResource("1_6dwyd")
 
 [node name="SekatGudangTeras" type="CSGBox3D" parent="TembokRumah" unique_id=1223408383]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.7625, 1.5, 0.4)
 size = Vector3(3.775, 3, 0.15)
+material = ExtResource("1_6dwyd")
+
+[node name="PanelKayuVertikalTeras" type="CSGBox3D" parent="TembokRumah" unique_id=1010000056]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.7625, 1.5, 0.48)
+size = Vector3(3.775, 3, 0.02)
+material = ExtResource("2_kayu_v")
 
 [node name="TembokKananGudang" type="CSGBox3D" parent="TembokRumah" unique_id=430128685]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.575, 1.5, -2.4625)
 size = Vector3(0.15, 3, 5.875)
+material = ExtResource("1_6dwyd")
 
 [node name="TembokDepanKiri" type="CSGBox3D" parent="TembokRumah" unique_id=184849308]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6, 1.5, 5.325)
 size = Vector3(2.7, 3, 0.15)
+material = ExtResource("1_6dwyd")
+
+[node name="PanelKayuVertikalDepan" type="CSGBox3D" parent="TembokRumah" unique_id=1010000057]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6, 1.5, 5.405)
+size = Vector3(2.7, 3, 0.02)
+material = ExtResource("2_kayu_v")
 
 [node name="TembokDepanKanan" type="CSGBox3D" parent="TembokRumah" unique_id=901082664]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7650392, 1.5, 6.125)
 size = Vector3(4.3699217, 3, 0.15)
+material = ExtResource("1_6dwyd")
 
 [node name="TembokPintuTengah" type="CSGBox3D" parent="TembokRumah" unique_id=1010000028]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55, 1.5, 5.325)
 size = Vector3(0.4, 3, 0.15)
+material = ExtResource("1_6dwyd")
 
 [node name="AmbangPintuDepan" type="CSGBox3D" parent="TembokRumah" unique_id=2025921339]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 2.55, 5.325)
 size = Vector3(1.5, 0.9, 0.15)
+material = ExtResource("1_6dwyd")
 
 [node name="TembokBelakang" type="CSGBox3D" parent="TembokRumah" unique_id=930115887]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 1.5, -5.325)
 size = Vector3(12.6, 3, 0.15)
+material = ExtResource("1_6dwyd")
 
 [node name="SekatKamarTidurVertikal" type="CSGBox3D" parent="TembokRumah" unique_id=1010000001]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35, 1.5, 3.325)
 size = Vector3(0.15, 3, 5.55)
+material = ExtResource("1_6dwyd")
 
 [node name="SekatKamarTidurKiri" type="CSGBox3D" parent="TembokRumah" unique_id=1010000002]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1625, 1.5, 0.55)
-size = Vector3(0.525, 3, 0.15)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1625, 1.9068639, 0.55)
+size = Vector3(0.525, 3.8137279, 0.15)
+material = ExtResource("1_6dwyd")
 
 [node name="SekatKamarTidurKanan" type="CSGBox3D" parent="TembokRumah" unique_id=1010000003]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.625, 1.5, 0.55)
 size = Vector3(2.35, 3, 0.15)
+material = ExtResource("1_6dwyd")
 
 [node name="AmbangPintuKamarTidur" type="CSGBox3D" parent="TembokRumah" unique_id=1010000004]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.775, 2.55, 0.55)
 size = Vector3(1.35, 0.9, 0.15)
+material = ExtResource("1_6dwyd")
 
 [node name="SekatKamarMandiVertikal" type="CSGBox3D" parent="TembokRumah" unique_id=1010000005]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.05, 1.5, -3.4875)
 size = Vector3(0.15, 3, 3.675)
+material = ExtResource("1_6dwyd")
 
 [node name="SekatKamarMandiKiri" type="CSGBox3D" parent="TembokRumah" unique_id=1010000006]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3125, 1.5, -1.65)
 size = Vector3(0.675, 3, 0.15)
+material = ExtResource("1_6dwyd")
 
 [node name="SekatKamarMandiKanan" type="CSGBox3D" parent="TembokRumah" unique_id=1010000007]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3625, 1.5, -1.65)
 size = Vector3(0.875, 3, 0.15)
+material = ExtResource("1_6dwyd")
 
 [node name="AmbangPintuKamarMandi" type="CSGBox3D" parent="TembokRumah" unique_id=1010000008]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2875, 2.55, -1.65)
 size = Vector3(1.275, 0.9, 0.15)
+material = ExtResource("1_6dwyd")
 
 [node name="LengkunganPintuDapur" type="CSGCombiner3D" parent="TembokRumah" unique_id=1010000012]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.375, 0, -1.65)
@@ -112,6 +158,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.375, 0, -1.65)
 [node name="BalokAtas" type="CSGBox3D" parent="TembokRumah/LengkunganPintuDapur" unique_id=1010000016]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, 0)
 size = Vector3(2.9, 1.5, 0.15)
+material = ExtResource("1_6dwyd")
 
 [node name="PemotongLengkungan" type="CSGCylinder3D" parent="TembokRumah/LengkunganPintuDapur" unique_id=1010000017]
 transform = Transform3D(1.056, 0, 0, 0, 0, -1, 0, 1, 0, 0, 1.5, 0)
@@ -119,10 +166,12 @@ operation = 2
 radius = 1.25
 height = 0.4
 sides = 48
+material = ExtResource("1_6dwyd")
 
 [node name="PilarSudutDapur" type="CSGBox3D" parent="TembokRumah" unique_id=1010000018]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8000001, 1.5152998, -1.6901536)
 size = Vector3(0.22, 2.9774323, 0.23890625)
+material = ExtResource("1_6dwyd")
 
 [node name="JendelaRuangTamuKiri" type="CSGBox3D" parent="TembokRumah" unique_id=1010000019]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.875, 1.825, 2)
@@ -160,9 +209,9 @@ operation = 2
 size = Vector3(1, 2.2, 0.5)
 
 [node name="KacaBesarKamarTeras" type="CSGBox3D" parent="TembokRumah" unique_id=1010000026]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.875, 1.2, 2.9)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.875, 1.8, 2.9)
 operation = 2
-size = Vector3(0.5, 2, 2.2)
+size = Vector3(0.5, 1.5, 3.5)
 
 [node name="LengkunganRuangMakan" type="CSGCombiner3D" parent="TembokRumah" unique_id=1010000013]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 0, -3.45)
@@ -170,6 +219,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 0, -3.45)
 [node name="BalokAtas" type="CSGBox3D" parent="TembokRumah/LengkunganRuangMakan" unique_id=1010000014]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.04625559, 2.25, 0)
 size = Vector3(0.15, 1.5, 3.6)
+material = ExtResource("1_6dwyd")
 
 [node name="PemotongLengkungan" type="CSGCylinder3D" parent="TembokRumah/LengkunganRuangMakan" unique_id=1010000015]
 transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1.32, 0, 1.5, 0)
@@ -177,59 +227,77 @@ operation = 2
 radius = 1.25
 height = 0.4
 sides = 48
+material = ExtResource("1_6dwyd")
 
 [node name="PenutupAtap" type="CSGCombiner3D" parent="TembokRumah" unique_id=1010000031]
 
 [node name="EkstensiKiri" type="CSGBox3D" parent="TembokRumah/PenutupAtap" unique_id=1010000032]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.875, 4, 0)
 size = Vector3(0.15, 2, 10.8)
+material = ExtResource("1_6dwyd")
 
 [node name="EkstensiBelakang" type="CSGBox3D" parent="TembokRumah/PenutupAtap" unique_id=1010000033]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 4, -5.325)
-size = Vector3(8.9, 2, 0.15)
+size = Vector3(8.6, 2, 0.15)
+material = ExtResource("1_6dwyd")
 
 [node name="EkstensiKanan" type="CSGBox3D" parent="TembokRumah/PenutupAtap" unique_id=1010000034]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.875, 4, 0.4)
 size = Vector3(0.15, 2, 11.6)
+material = ExtResource("1_6dwyd")
 
 [node name="EkstensiDepanKiri" type="CSGBox3D" parent="TembokRumah/PenutupAtap" unique_id=1010000035]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.65, 4, 5.325)
-size = Vector3(4.6, 2, 0.15)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6125, 4, 5.325)
+size = Vector3(4.375, 2, 0.15)
+material = ExtResource("1_6dwyd")
 
 [node name="EkstensiDepanKamar" type="CSGBox3D" parent="TembokRumah/PenutupAtap" unique_id=1010000036]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 4, 6.125)
-size = Vector3(4.4, 2, 0.15)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7625, 4, 6.125)
+size = Vector3(4.075, 2, 0.15)
+material = ExtResource("1_6dwyd")
 
 [node name="EkstensiKamarVertikal" type="CSGBox3D" parent="TembokRumah/PenutupAtap" unique_id=1010000037]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35, 4, 5.725)
 size = Vector3(0.15, 2, 0.95)
+material = ExtResource("1_6dwyd")
 
 [node name="EkstensiSekatKamarTidurVertikal" type="CSGBox3D" parent="TembokRumah/PenutupAtap" unique_id=1010000049]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35, 4, 3.325)
 size = Vector3(0.15, 2, 5.55)
+material = ExtResource("1_6dwyd")
 
 [node name="EkstensiSekatKamarTidur" type="CSGBox3D" parent="TembokRumah/PenutupAtap" unique_id=1010000050]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7625, 4, 0.55)
 size = Vector3(4.075, 2, 0.15)
+material = ExtResource("1_6dwyd")
 
 [node name="EkstensiSekatKamarMandiVertikal" type="CSGBox3D" parent="TembokRumah/PenutupAtap" unique_id=1010000051]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.05, 4, -3.4875)
 size = Vector3(0.15, 2, 3.675)
+material = ExtResource("1_6dwyd")
 
 [node name="EkstensiSekatKamarMandi" type="CSGBox3D" parent="TembokRumah/PenutupAtap" unique_id=1010000052]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4625, 4, -1.65)
 size = Vector3(2.675, 2, 0.15)
+material = ExtResource("1_6dwyd")
 
 [node name="EkstensiLengkunganDapur" type="CSGBox3D" parent="TembokRumah/PenutupAtap" unique_id=1010000053]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.375, 4, -1.65)
 size = Vector3(2.9, 2, 0.15)
+material = ExtResource("1_6dwyd")
 
 [node name="EkstensiLengkunganRuangMakan" type="CSGBox3D" parent="TembokRumah/PenutupAtap" unique_id=1010000054]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8462555, 4, -3.45)
 size = Vector3(0.15, 2, 3.6)
+material = ExtResource("1_6dwyd")
+
+[node name="EkstensiPanelKayuVertikalDepan" type="CSGBox3D" parent="TembokRumah/PenutupAtap" unique_id=1010000096]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6, 4, 5.41)
+size = Vector3(2.7, 2, 0.02)
+material = ExtResource("2_kayu_v")
 
 [node name="PemotongAtap" type="CSGBox3D" parent="TembokRumah/PenutupAtap" unique_id=1010000038]
-transform = Transform3D(0.99026805, -0.1391731, 0, 0.1391731, 0.99026805, 0, 0, 0, 1, -0.5, 5.3, 0.4)
+transform = Transform3D(0.99026805, -0.1391731, 0, 0.1391731, 0.99026805, 0, 0, 0, 1, -0.50103474, 5.26, 0.3980321)
 operation = 2
 size = Vector3(12, 3, 14)
 
@@ -242,98 +310,572 @@ size = Vector3(0.5, 0.55, 2.5277343)
 transform = Transform3D(0.99026805, -0.1391731, 0, 0.1391731, 0.99026805, 0, 0, 0, 1, -0.5, 3.95, 0.4)
 use_collision = true
 size = Vector3(10.2, 0.22, 12.8)
+material = ExtResource("5_atap")
+
+[node name="PlafonUtama" type="CSGBox3D" parent="." unique_id=1010000093]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 3.02, 0)
+use_collision = true
+size = Vector3(8.7, 0.04, 10.6)
+material = ExtResource("11_plafon")
+
+[node name="PlafonKamarDepan" type="CSGBox3D" parent="." unique_id=1010000095]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 3.02, 5.7)
+use_collision = true
+size = Vector3(4.2, 0.04, 0.8)
+material = ExtResource("11_plafon")
 
 [node name="AtapTerasGudang" type="CSGBox3D" parent="." unique_id=1023724734]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.9, 3.12, 0.4100582)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.9648924, 3.1038866, 0.24663085)
 use_collision = true
-size = Vector3(4.2, 0.25, 11.979883)
+size = Vector3(4.0702147, 0.28222656, 12.306738)
+material = ExtResource("4_beton")
 
-[node name="KanopiKamarDepan" type="CSGBox3D" parent="." unique_id=1010000048]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5852417, 3.12, 6.24)
+[node name="PlafonGudangTeras" type="CSGBox3D" parent="." unique_id=1010000094]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.9648924, 2.9428, 0.24663085)
 use_collision = true
-size = Vector3(4.429517, 0.25, 0.32)
-
-[node name="KanopiKamarDepan2" type="CSGBox3D" parent="." unique_id=1136633061]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.53664255, 3.12, 5.9192038)
-use_collision = true
-size = Vector3(0.18574834, 0.25, 0.9615918)
+size = Vector3(4.05, 0.04, 12.25)
+material = ExtResource("11_plafon")
 
 [node name="TiangTerasDepan" type="CSGBox3D" parent="." unique_id=1097483240]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.45, 1.5, 5.95)
 use_collision = true
 size = Vector3(0.16, 3, 0.16)
+material = ExtResource("2_kayu_v")
 
 [node name="TiangTerasTengah" type="CSGBox3D" parent="." unique_id=1059217424]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.45, 1.5, 3.1)
 use_collision = true
 size = Vector3(0.16, 3, 0.16)
+material = ExtResource("2_kayu_v")
 
 [node name="KanopiPintuDepan" type="CSGBox3D" parent="." unique_id=563220017]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.95, 2.85, 5.8)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.95, 2.89, 5.830817)
 use_collision = true
-size = Vector3(5.15, 0.25, 1.1)
+size = Vector3(5.15, 0.17, 1.1)
+material = ExtResource("5_atap")
+
+[node name="KanopiPintuDepanBawah" type="CSGBox3D" parent="." unique_id=1010000058]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.95, 2.765, 5.81)
+use_collision = true
+size = Vector3(5.13, 0.08, 1.06)
+material = ExtResource("1_6dwyd")
 
 [node name="KanopiSampingKiri" type="CSGBox3D" parent="." unique_id=1010000044]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.194875, 2.85, 0.24)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.194875, 2.89, 0.24)
 use_collision = true
-size = Vector3(0.75, 0.25, 12.28)
+size = Vector3(0.75, 0.17, 12.28)
+material = ExtResource("5_atap")
+
+[node name="KanopiSampingKiriBawah" type="CSGBox3D" parent="." unique_id=1010000059]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.175, 2.765, 0.24)
+use_collision = true
+size = Vector3(0.71, 0.08, 12.24)
+material = ExtResource("1_6dwyd")
 
 [node name="KanopiBelakang" type="CSGBox3D" parent="." unique_id=1010000055]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.86, 2.85, -5.6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7567481, 2.89, -5.6)
 use_collision = true
-size = Vector3(9.42, 0.25, 0.6)
+size = Vector3(9.626504, 0.17, 0.6)
+material = ExtResource("5_atap")
+
+[node name="KanopiBelakangBawah" type="CSGBox3D" parent="." unique_id=1010000060]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7567481, 2.765, -5.58)
+use_collision = true
+size = Vector3(9.58, 0.08, 0.56)
+material = ExtResource("1_6dwyd")
 
 [node name="LedgeBatuDepan" type="CSGBox3D" parent="." unique_id=1010000040]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7713869, 0.525, 6.18)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7713869, 0.525, 6.192291)
 use_collision = true
 size = Vector3(4.3572264, 1.05, 0.28)
+material = ExtResource("3_batu")
 
 [node name="PilarBatuKiri" type="CSGBox3D" parent="." unique_id=1010000041]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.85, 1.5244203, 5.35)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.9179688, 1.5244203, 5.790393)
 use_collision = true
-size = Vector3(0.35, 3.4153686, 0.35)
+size = Vector3(0.2140625, 3.4153686, 1.2307861)
+material = ExtResource("3_batu")
 
 [node name="PilarBatuKiriBelakang" type="CSGBox3D" parent="." unique_id=1010000042]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.8677244, 1.5083618, -5.35)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.963171, 1.5083618, -5.4689713)
 use_collision = true
 size = Vector3(0.38544923, 3.4302, 0.35)
+material = ExtResource("3_batu")
 
 [node name="LedgeBatuKiri" type="CSGBox3D" parent="." unique_id=1010000043]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.92, 0.525, 0)
 use_collision = true
 size = Vector3(0.22, 1.05, 10.8)
+material = ExtResource("3_batu")
 
 [node name="LedgeBatuKanan" type="CSGBox3D" parent="." unique_id=1010000045]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.62, 0.4283691, -2.344336)
 use_collision = true
 size = Vector3(0.22, 1.2432617, 6.111328)
+material = ExtResource("3_batu")
 
 [node name="PilarBatuKananBelakang" type="CSGBox3D" parent="." unique_id=1010000046]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.55, 1.4941896, -5.35)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.590966, 1.4941896, -5.4697075)
 use_collision = true
 size = Vector3(0.35, 3.3805664, 0.35)
+material = ExtResource("3_batu")
+
+[node name="PilarBatuKananBelakangDepan" type="CSGBox3D" parent="." unique_id=1411128636]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.590966, 1.4941896, 0.6102371)
+use_collision = true
+size = Vector3(0.35, 3.3805664, 0.35)
+material = ExtResource("3_batu")
 
 [node name="PilarBatuTerasSudut" type="CSGBox3D" parent="." unique_id=1010000047]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.95, 0.525, 0.9737915)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9731152, 0.525, 1.0243201)
 use_collision = true
-size = Vector3(0.32, 1.05, 1.307583)
+size = Vector3(0.27376953, 1.05, 1.2065258)
+material = ExtResource("3_batu")
 
 [node name="DindinBatuTeras" type="CSGBox3D" parent="." unique_id=896632827]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.95, 0.525, 1.0493963)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9770215, 0.525, 3.3193917)
 use_collision = true
-size = Vector3(0.32, 1.05, 1.4587927)
+size = Vector3(0.26595703, 1.05, 5.9774914)
+material = ExtResource("3_batu")
 
 [node name="DindinBatuTeras3" type="CSGBox3D" parent="." unique_id=2015891711]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6500707, 0.525, 0.507476)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6500707, 0.525, 0.5189386)
 use_collision = true
-size = Vector3(1.0513525, 1.05, 0.37495208)
+size = Vector3(1.0513525, 1.05, 0.35202682)
+material = ExtResource("3_batu")
 
 [node name="DindinBatuTeras4" type="CSGBox3D" parent="." unique_id=1573925728]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.953558, 0.525, 0.507476)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.953558, 0.525, 0.54017884)
 use_collision = true
-size = Vector3(1.4670007, 1.05, 0.37495208)
+size = Vector3(1.4670007, 1.05, 0.30954635)
+material = ExtResource("3_batu")
 
-[node name="DindinBatuTeras2" type="CSGBox3D" parent="." unique_id=1841881803]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.95, 0.525, 5.1639223)
+[node name="KusenDanKaca" type="Node3D" parent="." unique_id=1020000001]
+
+[node name="WinRuangTamuKiri" type="Node3D" parent="KusenDanKaca" unique_id=1020000002]
+
+[node name="Atas" type="CSGBox3D" parent="KusenDanKaca/WinRuangTamuKiri" unique_id=1020000003]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.875, 2.522, 2)
 use_collision = true
-size = Vector3(0.32, 1.05, 2.3089557)
+size = Vector3(0.19, 0.055, 1.2)
+material = ExtResource("6_kusen")
+
+[node name="Bawah" type="CSGBox3D" parent="KusenDanKaca/WinRuangTamuKiri" unique_id=1020000004]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.875, 1.128, 2)
+use_collision = true
+size = Vector3(0.19, 0.055, 1.2)
+material = ExtResource("6_kusen")
+
+[node name="Kiri" type="CSGBox3D" parent="KusenDanKaca/WinRuangTamuKiri" unique_id=1020000005]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.875, 1.825, 1.427)
+use_collision = true
+size = Vector3(0.19, 1.34, 0.055)
+material = ExtResource("6_kusen")
+
+[node name="Kanan" type="CSGBox3D" parent="KusenDanKaca/WinRuangTamuKiri" unique_id=1020000006]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.875, 1.825, 2.573)
+use_collision = true
+size = Vector3(0.19, 1.34, 0.055)
+material = ExtResource("6_kusen")
+
+[node name="TralisV1" type="CSGBox3D" parent="KusenDanKaca/WinRuangTamuKiri" unique_id=1020000007]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.875, 1.825, 2)
+use_collision = true
+size = Vector3(0.16, 1.34, 0.04)
+material = ExtResource("6_kusen")
+
+[node name="TralisH1" type="CSGBox3D" parent="KusenDanKaca/WinRuangTamuKiri" unique_id=1020000008]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.875, 1.825, 2)
+use_collision = true
+size = Vector3(0.16, 0.04, 1.09)
+material = ExtResource("6_kusen")
+
+[node name="Kaca" type="CSGBox3D" parent="KusenDanKaca/WinRuangTamuKiri" unique_id=1020000009]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.875, 1.825, 2)
+use_collision = true
+size = Vector3(0.02, 1.34, 1.09)
+material = ExtResource("7_kaca")
+
+[node name="WinRuangMakanKiri" type="Node3D" parent="KusenDanKaca" unique_id=1020000010]
+
+[node name="Atas" type="CSGBox3D" parent="KusenDanKaca/WinRuangMakanKiri" unique_id=1020000011]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.875, 2.522, -2)
+use_collision = true
+size = Vector3(0.19, 0.055, 1.2)
+material = ExtResource("6_kusen")
+
+[node name="Bawah" type="CSGBox3D" parent="KusenDanKaca/WinRuangMakanKiri" unique_id=1020000012]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.875, 1.128, -2)
+use_collision = true
+size = Vector3(0.19, 0.055, 1.2)
+material = ExtResource("6_kusen")
+
+[node name="Kiri" type="CSGBox3D" parent="KusenDanKaca/WinRuangMakanKiri" unique_id=1020000013]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.875, 1.825, -2.573)
+use_collision = true
+size = Vector3(0.19, 1.34, 0.055)
+material = ExtResource("6_kusen")
+
+[node name="Kanan" type="CSGBox3D" parent="KusenDanKaca/WinRuangMakanKiri" unique_id=1020000014]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.875, 1.825, -1.427)
+use_collision = true
+size = Vector3(0.19, 1.34, 0.055)
+material = ExtResource("6_kusen")
+
+[node name="TralisV1" type="CSGBox3D" parent="KusenDanKaca/WinRuangMakanKiri" unique_id=1020000015]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.875, 1.825, -2)
+use_collision = true
+size = Vector3(0.16, 1.34, 0.04)
+material = ExtResource("6_kusen")
+
+[node name="TralisH1" type="CSGBox3D" parent="KusenDanKaca/WinRuangMakanKiri" unique_id=1020000016]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.875, 1.825, -2)
+use_collision = true
+size = Vector3(0.16, 0.04, 1.09)
+material = ExtResource("6_kusen")
+
+[node name="Kaca" type="CSGBox3D" parent="KusenDanKaca/WinRuangMakanKiri" unique_id=1020000017]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.875, 1.825, -2)
+use_collision = true
+size = Vector3(0.02, 1.34, 1.09)
+material = ExtResource("7_kaca")
+
+[node name="WinDepanKiri" type="Node3D" parent="KusenDanKaca" unique_id=1020000018]
+
+[node name="Atas" type="CSGBox3D" parent="KusenDanKaca/WinDepanKiri" unique_id=1020000019]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.85, 2.522, 5.325)
+use_collision = true
+size = Vector3(0.65, 0.055, 0.19)
+material = ExtResource("6_kusen")
+
+[node name="Bawah" type="CSGBox3D" parent="KusenDanKaca/WinDepanKiri" unique_id=1020000020]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.85, 0.2775, 5.325)
+use_collision = true
+size = Vector3(0.65, 0.055, 0.19)
+material = ExtResource("6_kusen")
+
+[node name="Kiri" type="CSGBox3D" parent="KusenDanKaca/WinDepanKiri" unique_id=1020000021]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.148, 1.4, 5.325)
+use_collision = true
+size = Vector3(0.055, 2.19, 0.19)
+material = ExtResource("6_kusen")
+
+[node name="Kanan" type="CSGBox3D" parent="KusenDanKaca/WinDepanKiri" unique_id=1020000022]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.552, 1.4, 5.325)
+use_collision = true
+size = Vector3(0.055, 2.19, 0.19)
+material = ExtResource("6_kusen")
+
+[node name="TralisH1" type="CSGBox3D" parent="KusenDanKaca/WinDepanKiri" unique_id=1020000023]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.85, 1.4, 5.325)
+use_collision = true
+size = Vector3(0.54, 0.04, 0.16)
+material = ExtResource("6_kusen")
+
+[node name="Kaca" type="CSGBox3D" parent="KusenDanKaca/WinDepanKiri" unique_id=1020000024]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.85, 1.4, 5.325)
+use_collision = true
+size = Vector3(0.54, 2.19, 0.02)
+material = ExtResource("7_kaca")
+
+[node name="WinKamarTidurDepan" type="Node3D" parent="KusenDanKaca" unique_id=1020000025]
+
+[node name="Atas" type="CSGBox3D" parent="KusenDanKaca/WinKamarTidurDepan" unique_id=1020000026]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 1.972, 6.125)
+use_collision = true
+size = Vector3(2, 0.055, 0.19)
+material = ExtResource("6_kusen")
+
+[node name="Bawah" type="CSGBox3D" parent="KusenDanKaca/WinKamarTidurDepan" unique_id=1020000027]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 1.128, 6.125)
+use_collision = true
+size = Vector3(2, 0.055, 0.19)
+material = ExtResource("6_kusen")
+
+[node name="Kiri" type="CSGBox3D" parent="KusenDanKaca/WinKamarTidurDepan" unique_id=1020000028]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8275, 1.55, 6.125)
+use_collision = true
+size = Vector3(0.055, 0.79, 0.19)
+material = ExtResource("6_kusen")
+
+[node name="Kanan" type="CSGBox3D" parent="KusenDanKaca/WinKamarTidurDepan" unique_id=1020000029]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.772, 1.55, 6.125)
+use_collision = true
+size = Vector3(0.055, 0.79, 0.19)
+material = ExtResource("6_kusen")
+
+[node name="TralisV1" type="CSGBox3D" parent="KusenDanKaca/WinKamarTidurDepan" unique_id=1020000030]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 1.55, 6.125)
+use_collision = true
+size = Vector3(0.04, 0.79, 0.16)
+material = ExtResource("6_kusen")
+
+[node name="Kaca" type="CSGBox3D" parent="KusenDanKaca/WinKamarTidurDepan" unique_id=1020000031]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 1.55, 6.125)
+use_collision = true
+size = Vector3(1.89, 0.79, 0.02)
+material = ExtResource("7_kaca")
+
+[node name="WinDapurBelakang" type="Node3D" parent="KusenDanKaca" unique_id=1020000032]
+
+[node name="Atas" type="CSGBox3D" parent="KusenDanKaca/WinDapurBelakang" unique_id=1020000033]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35, 2.173, -5.325)
+use_collision = true
+size = Vector3(1.8, 0.055, 0.19)
+material = ExtResource("6_kusen")
+
+[node name="Bawah" type="CSGBox3D" parent="KusenDanKaca/WinDapurBelakang" unique_id=1020000034]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35, 1.228, -5.325)
+use_collision = true
+size = Vector3(1.8, 0.055, 0.19)
+material = ExtResource("6_kusen")
+
+[node name="Kiri" type="CSGBox3D" parent="KusenDanKaca/WinDapurBelakang" unique_id=1020000035]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.222, 1.7, -5.325)
+use_collision = true
+size = Vector3(0.055, 0.89, 0.19)
+material = ExtResource("6_kusen")
+
+[node name="Kanan" type="CSGBox3D" parent="KusenDanKaca/WinDapurBelakang" unique_id=1020000036]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5225, 1.7, -5.325)
+use_collision = true
+size = Vector3(0.055, 0.89, 0.19)
+material = ExtResource("6_kusen")
+
+[node name="TralisV1" type="CSGBox3D" parent="KusenDanKaca/WinDapurBelakang" unique_id=1020000037]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35, 1.7, -5.325)
+use_collision = true
+size = Vector3(0.04, 0.89, 0.16)
+material = ExtResource("6_kusen")
+
+[node name="Kaca" type="CSGBox3D" parent="KusenDanKaca/WinDapurBelakang" unique_id=1020000038]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35, 1.7, -5.325)
+use_collision = true
+size = Vector3(1.69, 0.89, 0.02)
+material = ExtResource("7_kaca")
+
+[node name="WinGudangKanan" type="Node3D" parent="KusenDanKaca" unique_id=1020000039]
+
+[node name="Atas" type="CSGBox3D" parent="KusenDanKaca/WinGudangKanan" unique_id=1020000040]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.575, 2.173, -2.45)
+use_collision = true
+size = Vector3(0.19, 0.055, 1.6)
+material = ExtResource("6_kusen")
+
+[node name="Bawah" type="CSGBox3D" parent="KusenDanKaca/WinGudangKanan" unique_id=1020000041]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.575, 1.427, -2.45)
+use_collision = true
+size = Vector3(0.19, 0.055, 1.6)
+material = ExtResource("6_kusen")
+
+[node name="Kiri" type="CSGBox3D" parent="KusenDanKaca/WinGudangKanan" unique_id=1020000042]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.575, 1.8, -3.223)
+use_collision = true
+size = Vector3(0.19, 0.69, 0.055)
+material = ExtResource("6_kusen")
+
+[node name="Kanan" type="CSGBox3D" parent="KusenDanKaca/WinGudangKanan" unique_id=1020000043]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.575, 1.8, -1.678)
+use_collision = true
+size = Vector3(0.19, 0.69, 0.055)
+material = ExtResource("6_kusen")
+
+[node name="TralisV1" type="CSGBox3D" parent="KusenDanKaca/WinGudangKanan" unique_id=1020000044]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.575, 1.8, -2.45)
+use_collision = true
+size = Vector3(0.16, 0.69, 0.04)
+material = ExtResource("6_kusen")
+
+[node name="Kaca" type="CSGBox3D" parent="KusenDanKaca/WinGudangKanan" unique_id=1020000045]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.575, 1.8, -2.45)
+use_collision = true
+size = Vector3(0.02, 0.69, 1.49)
+material = ExtResource("7_kaca")
+
+[node name="WinAtasKanan" type="Node3D" parent="KusenDanKaca" unique_id=1020000046]
+
+[node name="Atas" type="CSGBox3D" parent="KusenDanKaca/WinAtasKanan" unique_id=1020000047]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.875, 4.048, 2.917)
+use_collision = true
+size = Vector3(0.19, 0.055, 2.528)
+material = ExtResource("6_kusen")
+
+[node name="Bawah" type="CSGBox3D" parent="KusenDanKaca/WinAtasKanan" unique_id=1020000048]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.875, 3.552, 2.917)
+use_collision = true
+size = Vector3(0.19, 0.055, 2.528)
+material = ExtResource("6_kusen")
+
+[node name="Kiri" type="CSGBox3D" parent="KusenDanKaca/WinAtasKanan" unique_id=1020000049]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.875, 3.8, 1.68)
+use_collision = true
+size = Vector3(0.19, 0.44, 0.055)
+material = ExtResource("6_kusen")
+
+[node name="Kanan" type="CSGBox3D" parent="KusenDanKaca/WinAtasKanan" unique_id=1020000050]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.875, 3.8, 4.153)
+use_collision = true
+size = Vector3(0.19, 0.44, 0.055)
+material = ExtResource("6_kusen")
+
+[node name="TralisV1" type="CSGBox3D" parent="KusenDanKaca/WinAtasKanan" unique_id=1020000051]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.875, 3.8, 2.285)
+use_collision = true
+size = Vector3(0.16, 0.44, 0.04)
+material = ExtResource("6_kusen")
+
+[node name="TralisV2" type="CSGBox3D" parent="KusenDanKaca/WinAtasKanan" unique_id=1020000052]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.875, 3.8, 2.917)
+use_collision = true
+size = Vector3(0.16, 0.44, 0.04)
+material = ExtResource("6_kusen")
+
+[node name="TralisV3" type="CSGBox3D" parent="KusenDanKaca/WinAtasKanan" unique_id=1020000053]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.875, 3.8, 3.549)
+use_collision = true
+size = Vector3(0.16, 0.44, 0.04)
+material = ExtResource("6_kusen")
+
+[node name="Kaca" type="CSGBox3D" parent="KusenDanKaca/WinAtasKanan" unique_id=1020000054]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.875, 3.8, 2.917)
+use_collision = true
+size = Vector3(0.02, 0.44, 2.418)
+material = ExtResource("7_kaca")
+
+[node name="WinKacaBesarTeras" type="Node3D" parent="KusenDanKaca" unique_id=1020000055]
+
+[node name="Atas" type="CSGBox3D" parent="KusenDanKaca/WinKacaBesarTeras" unique_id=1020000056]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.875, 2.5225, 2.9)
+use_collision = true
+size = Vector3(0.19, 0.055, 3.5)
+material = ExtResource("6_kusen")
+
+[node name="Bawah" type="CSGBox3D" parent="KusenDanKaca/WinKacaBesarTeras" unique_id=1020000057]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.875, 1.0775, 2.9)
+use_collision = true
+size = Vector3(0.19, 0.055, 3.5)
+material = ExtResource("6_kusen")
+
+[node name="Kiri" type="CSGBox3D" parent="KusenDanKaca/WinKacaBesarTeras" unique_id=1020000058]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.875, 1.8, 1.1775)
+use_collision = true
+size = Vector3(0.19, 1.39, 0.055)
+material = ExtResource("6_kusen")
+
+[node name="Kanan" type="CSGBox3D" parent="KusenDanKaca/WinKacaBesarTeras" unique_id=1020000059]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.875, 1.8, 4.6225)
+use_collision = true
+size = Vector3(0.19, 1.39, 0.055)
+material = ExtResource("6_kusen")
+
+[node name="TralisV1" type="CSGBox3D" parent="KusenDanKaca/WinKacaBesarTeras" unique_id=1020000060]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.875, 1.8, 2.025)
+use_collision = true
+size = Vector3(0.16, 1.39, 0.04)
+material = ExtResource("6_kusen")
+
+[node name="TralisV2" type="CSGBox3D" parent="KusenDanKaca/WinKacaBesarTeras" unique_id=1020000061]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.875, 1.8, 2.9)
+use_collision = true
+size = Vector3(0.16, 1.39, 0.04)
+material = ExtResource("6_kusen")
+
+[node name="TralisV3" type="CSGBox3D" parent="KusenDanKaca/WinKacaBesarTeras" unique_id=1020000080]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.875, 1.8, 3.775)
+use_collision = true
+size = Vector3(0.16, 1.39, 0.04)
+material = ExtResource("6_kusen")
+
+[node name="Kaca" type="CSGBox3D" parent="KusenDanKaca/WinKacaBesarTeras" unique_id=1020000062]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.875, 1.8, 2.9)
+use_collision = true
+size = Vector3(0.02, 1.39, 3.39)
+material = ExtResource("7_kaca")
+
+[node name="KusenPintuDepan" type="Node3D" parent="KusenDanKaca" unique_id=1020000063]
+
+[node name="PintuDepanKiri" parent="KusenDanKaca/KusenPintuDepan" unique_id=1206454742 instance=ExtResource("8_pintu")]
+transform = Transform3D(0.766, 0, 0, 0, 1.01, 0, 0, 0, 1, -1.845, 0, 5.325)
+
+[node name="PintuDepanKanan" parent="KusenDanKaca/KusenPintuDepan" unique_id=1595136215 instance=ExtResource("8_pintu")]
+transform = Transform3D(-0.766, 0, 0, 0, 1.01, 0, 0, 0, -1, -1.155, 0, 5.325)
+
+[node name="Atas" type="CSGBox3D" parent="KusenDanKaca/KusenPintuDepan" unique_id=1020000064]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 2.07, 5.325)
+size = Vector3(1.5, 0.06, 0.19)
+material = ExtResource("6_kusen")
+
+[node name="Kiri" type="CSGBox3D" parent="KusenDanKaca/KusenPintuDepan" unique_id=1020000065]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.22, 1.05, 5.325)
+size = Vector3(0.06, 2.1, 0.19)
+material = ExtResource("6_kusen")
+
+[node name="Kanan" type="CSGBox3D" parent="KusenDanKaca/KusenPintuDepan" unique_id=1020000066]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.78, 1.05, 5.325)
+size = Vector3(0.06, 2.1, 0.19)
+material = ExtResource("6_kusen")
+
+[node name="KusenPintuTerasGudang" type="Node3D" parent="KusenDanKaca" unique_id=1020000071]
+
+[node name="PintuKacaGudangModel" parent="KusenDanKaca/KusenPintuTerasGudang" unique_id=1261546090 instance=ExtResource("9_pintu_gudang")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.7, 0, 0.4)
+
+[node name="KusenPintuKamarTidur" type="Node3D" parent="KusenDanKaca" unique_id=1020000081]
+
+[node name="PintuKamarTidurModel" parent="KusenDanKaca/KusenPintuKamarTidur" unique_id=1869896980 instance=ExtResource("8_pintu")]
+transform = Transform3D(1.367, 0, 0, 0, 1.02, 0, 0, 0, 1, 0.775, 0, 0.55)
+
+[node name="Atas" type="CSGBox3D" parent="KusenDanKaca/KusenPintuKamarTidur" unique_id=1020000082]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.775, 2.07, 0.55)
+size = Vector3(1.35, 0.06, 0.19)
+material = ExtResource("6_kusen")
+
+[node name="Kiri" type="CSGBox3D" parent="KusenDanKaca/KusenPintuKamarTidur" unique_id=1020000083]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.13, 1.05, 0.55)
+size = Vector3(0.06, 2.1, 0.19)
+material = ExtResource("6_kusen")
+
+[node name="Kanan" type="CSGBox3D" parent="KusenDanKaca/KusenPintuKamarTidur" unique_id=1020000084]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.42, 1.05, 0.55)
+size = Vector3(0.06, 2.1, 0.19)
+material = ExtResource("6_kusen")
+
+[node name="KusenPintuKamarMandi" type="Node3D" parent="KusenDanKaca" unique_id=1020000085]
+
+[node name="PintuKamarMandiModel" parent="KusenDanKaca/KusenPintuKamarMandi" unique_id=178210704 instance=ExtResource("10_pintu_km")]
+transform = Transform3D(1.283, 0, 0, 0, 1.02, 0, 0, 0, 1, 2.288, 0, -1.65)
+
+[node name="Atas" type="CSGBox3D" parent="KusenDanKaca/KusenPintuKamarMandi" unique_id=1020000086]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.288, 2.07, -1.65)
+size = Vector3(1.275, 0.06, 0.19)
+material = ExtResource("6_kusen")
+
+[node name="Kiri" type="CSGBox3D" parent="KusenDanKaca/KusenPintuKamarMandi" unique_id=1020000087]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.68, 1.05, -1.65)
+size = Vector3(0.06, 2.1, 0.19)
+material = ExtResource("6_kusen")
+
+[node name="Kanan" type="CSGBox3D" parent="KusenDanKaca/KusenPintuKamarMandi" unique_id=1020000088]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.895, 1.05, -1.65)
+size = Vector3(0.06, 2.1, 0.19)
+material = ExtResource("6_kusen")
+
+[node name="KusenPintuGudangDalam" type="Node3D" parent="KusenDanKaca" unique_id=1020000089]
+
+[node name="PintuGudangDalamModel" parent="KusenDanKaca/KusenPintuGudangDalam" unique_id=298262298 instance=ExtResource("8_pintu")]
+transform = Transform3D(0, 0, 1, 0, 1.02, 0, -0.978, 0, 0, 3.875, 0, -0.55)
+
+[node name="Atas" type="CSGBox3D" parent="KusenDanKaca/KusenPintuGudangDalam" unique_id=1020000090]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.875, 2.07, -0.55)
+size = Vector3(0.19, 0.06, 1)
+material = ExtResource("6_kusen")
+
+[node name="Kiri" type="CSGBox3D" parent="KusenDanKaca/KusenPintuGudangDalam" unique_id=1020000091]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.875, 1.05, -1.02)
+size = Vector3(0.19, 2.1, 0.06)
+material = ExtResource("6_kusen")
+
+[node name="Kanan" type="CSGBox3D" parent="KusenDanKaca/KusenPintuGudangDalam" unique_id=1020000092]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.875, 1.05, -0.08)
+size = Vector3(0.19, 2.1, 0.06)
+material = ExtResource("6_kusen")
