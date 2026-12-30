@@ -1,0 +1,408 @@
+[gd_scene format=3 uid="uid://dyard0000001"]
+
+[ext_resource type="PackedScene" path="res://assets/models/pagar.glb" id="1_pagar"]
+[ext_resource type="Material" path="res://assets/textures/mat_tanah.tres" id="2_tanah"]
+[ext_resource type="Material" path="res://assets/textures/mat_batu_pijakan.tres" id="3_batu"]
+[ext_resource type="Material" path="res://assets/textures/mat_sawah.tres" id="4_sawah"]
+[ext_resource type="Material" path="res://assets/textures/mat_pematang.tres" id="5_pematang"]
+[ext_resource type="PackedScene" path="res://assets/models/semak.glb" id="6_semak"]
+[ext_resource type="Script" path="res://scripts/Sawah3DPopulator.gd" id="7_sawah_script"]
+[ext_resource type="Material" path="res://assets/textures/mat_bukit_jauh.tres" id="9_bukit"]
+
+[sub_resource type="BoxShape3D" id="BoxShape_PagarPanjang"]
+size = Vector3(21.4, 1.4, 0.25)
+
+[sub_resource type="BoxShape3D" id="BoxShape_PagarPendek"]
+size = Vector3(4.8, 1.4, 0.25)
+
+[sub_resource type="BoxShape3D" id="BoxShape_PagarDepanKanan"]
+size = Vector3(11.8, 1.4, 0.25)
+
+[sub_resource type="BoxShape3D" id="BoxShape_BatasJalanSamping"]
+size = Vector3(5.0, 2.5, 0.25)
+
+[sub_resource type="BoxShape3D" id="BoxShape_BatasJalanDepan"]
+size = Vector3(20.8, 2.5, 0.25)
+
+[node name="Yard" type="Node3D" unique_id=2010000001]
+
+[node name="HamparanSawah" type="CSGBox3D" parent="." unique_id=2010000002]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, -0.25, 0.5)
+use_collision = true
+size = Vector3(260, 0.2, 260)
+material = ExtResource("4_sawah")
+
+[node name="TanahHalaman" type="CSGBox3D" parent="." unique_id=2010000003]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, -0.15, 0.8)
+use_collision = true
+size = Vector3(21.5, 0.2, 23.0)
+material = ExtResource("2_tanah")
+
+[node name="JalanDesa" type="CSGBox3D" parent="." unique_id=2010000004]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, -0.15, 14.3)
+use_collision = true
+size = Vector3(260, 0.14, 4.4)
+material = ExtResource("2_tanah")
+
+[node name="JalanSetapak" type="Node3D" parent="." unique_id=2010000005]
+
+[node name="BatuPintu_1" type="CSGBox3D" parent="JalanSetapak" unique_id=2010000006]
+transform = Transform3D(0.9998, 0, 0.02094, 0, 1, 0, -0.02094, 0, 0.9998, -1.514, -0.04, 6.85)
+use_collision = true
+size = Vector3(1.28, 0.07, 0.44)
+material = ExtResource("3_batu")
+
+[node name="BatuPintu_2" type="CSGBox3D" parent="JalanSetapak" unique_id=2010000007]
+transform = Transform3D(0.9998, 0, -0.01816, 0, 1, 0, 0.01816, 0, 0.9998, -1.474, -0.04, 7.68)
+use_collision = true
+size = Vector3(1.28, 0.07, 0.44)
+material = ExtResource("3_batu")
+
+[node name="BatuPintu_3" type="CSGBox3D" parent="JalanSetapak" unique_id=2010000008]
+transform = Transform3D(0.9996, 0, -0.02694, 0, 1, 0, 0.02694, 0, 0.9996, -1.502, -0.04, 8.51)
+use_collision = true
+size = Vector3(1.28, 0.07, 0.44)
+material = ExtResource("3_batu")
+
+[node name="BatuPintu_4" type="CSGBox3D" parent="JalanSetapak" unique_id=2010000009]
+transform = Transform3D(1, 0, 0.004053, 0, 1, 0, -0.004053, 0, 1, -1.491, -0.04, 9.34)
+use_collision = true
+size = Vector3(1.28, 0.07, 0.44)
+material = ExtResource("3_batu")
+
+[node name="BatuPintu_5" type="CSGBox3D" parent="JalanSetapak" unique_id=2010000010]
+transform = Transform3D(0.9997, 0, -0.02481, 0, 1, 0, 0.02481, 0, 0.9997, -1.49, -0.04, 10.17)
+use_collision = true
+size = Vector3(1.28, 0.07, 0.44)
+material = ExtResource("3_batu")
+
+[node name="BatuPintu_6" type="CSGBox3D" parent="JalanSetapak" unique_id=2010000011]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.472, -0.04, 11)
+use_collision = true
+size = Vector3(1.28, 0.07, 0.44)
+material = ExtResource("3_batu")
+
+[node name="BatuPintu_7" type="CSGBox3D" parent="JalanSetapak" unique_id=2010000012]
+transform = Transform3D(0.9995, 0, -0.03301, 0, 1, 0, 0.03301, 0, 0.9995, -1.463, -0.04, 11.83)
+use_collision = true
+size = Vector3(1.28, 0.07, 0.44)
+material = ExtResource("3_batu")
+
+[node name="PagarKeliling" type="Node3D" parent="." unique_id=2010000013]
+
+[node name="PagarDepan_1" parent="PagarKeliling" instance=ExtResource("1_pagar")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.3, -0.05, 11.5)
+
+[node name="PagarDepan_2" parent="PagarKeliling" instance=ExtResource("1_pagar")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.9, -0.05, 11.5)
+
+[node name="PagarDepan_3" parent="PagarKeliling" instance=ExtResource("1_pagar")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, -0.05, 11.5)
+
+[node name="PagarDepan_4" parent="PagarKeliling" instance=ExtResource("1_pagar")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.9, -0.05, 11.5)
+
+[node name="PagarDepan_5" parent="PagarKeliling" instance=ExtResource("1_pagar")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.3, -0.05, 11.5)
+
+[node name="PagarDepan_6" parent="PagarKeliling" instance=ExtResource("1_pagar")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.7, -0.05, 11.5)
+
+[node name="PagarDepan_7" parent="PagarKeliling" instance=ExtResource("1_pagar")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.7, -0.05, 11.5)
+
+[node name="PagarBelakang_1" parent="PagarKeliling" instance=ExtResource("1_pagar")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.3, -0.05, -10.5)
+
+[node name="PagarBelakang_2" parent="PagarKeliling" instance=ExtResource("1_pagar")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.9, -0.05, -10.5)
+
+[node name="PagarBelakang_3" parent="PagarKeliling" instance=ExtResource("1_pagar")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, -0.05, -10.5)
+
+[node name="PagarBelakang_4" parent="PagarKeliling" instance=ExtResource("1_pagar")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1, -0.05, -10.5)
+
+[node name="PagarBelakang_5" parent="PagarKeliling" instance=ExtResource("1_pagar")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3, -0.05, -10.5)
+
+[node name="PagarBelakang_6" parent="PagarKeliling" instance=ExtResource("1_pagar")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.7, -0.05, -10.5)
+
+[node name="PagarBelakang_7" parent="PagarKeliling" instance=ExtResource("1_pagar")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.1, -0.05, -10.5)
+
+[node name="PagarBelakang_8" parent="PagarKeliling" instance=ExtResource("1_pagar")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, -0.05, -10.5)
+
+[node name="PagarBelakang_9" parent="PagarKeliling" instance=ExtResource("1_pagar")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.9, -0.05, -10.5)
+
+[node name="PagarKiri_1" parent="PagarKeliling" instance=ExtResource("1_pagar")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -9.5, -0.05, -9.3)
+
+[node name="PagarKanan_1" parent="PagarKeliling" instance=ExtResource("1_pagar")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 10.9, -0.05, -9.3)
+
+[node name="PagarKiri_2" parent="PagarKeliling" instance=ExtResource("1_pagar")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -9.5, -0.05, -6.9)
+
+[node name="PagarKanan_2" parent="PagarKeliling" instance=ExtResource("1_pagar")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 10.9, -0.05, -6.9)
+
+[node name="PagarKiri_3" parent="PagarKeliling" instance=ExtResource("1_pagar")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -9.5, -0.05, -4.5)
+
+[node name="PagarKanan_3" parent="PagarKeliling" instance=ExtResource("1_pagar")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 10.9, -0.05, -4.5)
+
+[node name="PagarKiri_4" parent="PagarKeliling" instance=ExtResource("1_pagar")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -9.5, -0.05, -2.1)
+
+[node name="PagarKanan_4" parent="PagarKeliling" instance=ExtResource("1_pagar")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 10.9, -0.05, -2.1)
+
+[node name="PagarKiri_5" parent="PagarKeliling" instance=ExtResource("1_pagar")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -9.5, -0.05, 0.3)
+
+[node name="PagarKanan_5" parent="PagarKeliling" instance=ExtResource("1_pagar")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 10.9, -0.05, 0.3)
+
+[node name="PagarKiri_6" parent="PagarKeliling" instance=ExtResource("1_pagar")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -9.5, -0.05, 2.7)
+
+[node name="PagarKanan_6" parent="PagarKeliling" instance=ExtResource("1_pagar")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 10.9, -0.05, 2.7)
+
+[node name="PagarKiri_7" parent="PagarKeliling" instance=ExtResource("1_pagar")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -9.5, -0.05, 5.1)
+
+[node name="PagarKanan_7" parent="PagarKeliling" instance=ExtResource("1_pagar")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 10.9, -0.05, 5.1)
+
+[node name="PagarKiri_8" parent="PagarKeliling" instance=ExtResource("1_pagar")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -9.5, -0.05, 7.5)
+
+[node name="PagarKanan_8" parent="PagarKeliling" instance=ExtResource("1_pagar")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 10.9, -0.05, 7.5)
+
+[node name="PagarKiri_9" parent="PagarKeliling" instance=ExtResource("1_pagar")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -9.5, -0.05, 9.9)
+
+[node name="PagarKanan_9" parent="PagarKeliling" instance=ExtResource("1_pagar")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 10.9, -0.05, 9.9)
+
+[node name="PagarCollision" type="StaticBody3D" parent="." unique_id=2010000014]
+
+[node name="ColBelakang" type="CollisionShape3D" parent="PagarCollision" unique_id=2010000015]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0.65, -10.5)
+shape = SubResource("BoxShape_PagarPanjang")
+
+[node name="ColKiri" type="CollisionShape3D" parent="PagarCollision" unique_id=2010000016]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -9.5, 0.65, 0.5)
+shape = SubResource("BoxShape_PagarPanjang")
+
+[node name="ColKanan" type="CollisionShape3D" parent="PagarCollision" unique_id=2010000017]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 10.9, 0.65, 0.5)
+shape = SubResource("BoxShape_PagarPanjang")
+
+[node name="ColDepanKiri" type="CollisionShape3D" parent="PagarCollision" unique_id=2010000018]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.1, 0.65, 11.5)
+shape = SubResource("BoxShape_PagarPendek")
+
+[node name="ColDepanKanan" type="CollisionShape3D" parent="PagarCollision" unique_id=2010000019]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.1, 0.65, 11.5)
+shape = SubResource("BoxShape_PagarDepanKanan")
+
+[node name="ColBatasJalanKiri" type="CollisionShape3D" parent="PagarCollision" unique_id=2010000020]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -9.5, 1.1, 14)
+shape = SubResource("BoxShape_BatasJalanSamping")
+
+[node name="ColBatasJalanKanan" type="CollisionShape3D" parent="PagarCollision" unique_id=2010000021]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 10.9, 1.1, 14)
+shape = SubResource("BoxShape_BatasJalanSamping")
+
+[node name="ColBatasJalanDepan" type="CollisionShape3D" parent="PagarCollision" unique_id=2010000022]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 1.1, 16.3)
+shape = SubResource("BoxShape_BatasJalanDepan")
+
+[node name="PematangSawah" type="Node3D" parent="." unique_id=2010000023]
+
+[node name="BahuJalanUtaraKiri" type="CSGBox3D" parent="PematangSawah" unique_id=2010000024]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34.5, -0.1, 12.1)
+use_collision = true
+size = Vector3(49, 0.16, 0.6)
+material = ExtResource("5_pematang")
+
+[node name="BahuJalanUtaraKanan" type="CSGBox3D" parent="PematangSawah" unique_id=2010000025]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, -0.1, 12.1)
+use_collision = true
+size = Vector3(49, 0.16, 0.6)
+material = ExtResource("5_pematang")
+
+[node name="BahuJalanSelatan" type="CSGBox3D" parent="PematangSawah" unique_id=2010000026]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, -0.1, 16.6)
+use_collision = true
+size = Vector3(120, 0.16, 0.7)
+material = ExtResource("5_pematang")
+
+[node name="PematangVert_Atas_1" type="CSGBox3D" parent="PematangSawah" unique_id=2010000027]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, -0.1, -14)
+use_collision = true
+size = Vector3(0.6, 0.16, 52)
+material = ExtResource("5_pematang")
+
+[node name="PematangVert_Bawah_1" type="CSGBox3D" parent="PematangSawah" unique_id=2010000028]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, -0.1, 32)
+use_collision = true
+size = Vector3(0.6, 0.16, 30)
+material = ExtResource("5_pematang")
+
+[node name="PematangVert_Atas_2" type="CSGBox3D" parent="PematangSawah" unique_id=2010000029]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19, -0.1, -14)
+use_collision = true
+size = Vector3(0.6, 0.16, 52)
+material = ExtResource("5_pematang")
+
+[node name="PematangVert_Bawah_2" type="CSGBox3D" parent="PematangSawah" unique_id=2010000030]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19, -0.1, 32)
+use_collision = true
+size = Vector3(0.6, 0.16, 30)
+material = ExtResource("5_pematang")
+
+[node name="PematangVert_Atas_3" type="CSGBox3D" parent="PematangSawah" unique_id=2010000031]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, -0.1, -14)
+use_collision = true
+size = Vector3(0.6, 0.16, 52)
+material = ExtResource("5_pematang")
+
+[node name="PematangVert_Bawah_3" type="CSGBox3D" parent="PematangSawah" unique_id=2010000032]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, -0.1, 32)
+use_collision = true
+size = Vector3(0.6, 0.16, 30)
+material = ExtResource("5_pematang")
+
+[node name="PematangVert_Atas_4" type="CSGBox3D" parent="PematangSawah" unique_id=2010000033]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.8, -0.1, -14)
+use_collision = true
+size = Vector3(0.6, 0.16, 52)
+material = ExtResource("5_pematang")
+
+[node name="PematangVert_Bawah_4" type="CSGBox3D" parent="PematangSawah" unique_id=2010000034]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.8, -0.1, 32)
+use_collision = true
+size = Vector3(0.6, 0.16, 30)
+material = ExtResource("5_pematang")
+
+[node name="PematangVert_Atas_5" type="CSGBox3D" parent="PematangSawah" unique_id=2010000035]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, -0.1, -14)
+use_collision = true
+size = Vector3(0.6, 0.16, 52)
+material = ExtResource("5_pematang")
+
+[node name="PematangVert_Bawah_5" type="CSGBox3D" parent="PematangSawah" unique_id=2010000036]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, -0.1, 32)
+use_collision = true
+size = Vector3(0.6, 0.16, 30)
+material = ExtResource("5_pematang")
+
+[node name="PematangVert_Atas_6" type="CSGBox3D" parent="PematangSawah" unique_id=2010000037]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, -0.1, -14)
+use_collision = true
+size = Vector3(0.6, 0.16, 52)
+material = ExtResource("5_pematang")
+
+[node name="PematangVert_Bawah_6" type="CSGBox3D" parent="PematangSawah" unique_id=2010000038]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, -0.1, 32)
+use_collision = true
+size = Vector3(0.6, 0.16, 30)
+material = ExtResource("5_pematang")
+
+[node name="PematangHoriz_Belakang_1" type="CSGBox3D" parent="PematangSawah" unique_id=2010000039]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, -0.1, -28)
+use_collision = true
+size = Vector3(80, 0.16, 0.6)
+material = ExtResource("5_pematang")
+
+[node name="PematangHoriz_Belakang_2" type="CSGBox3D" parent="PematangSawah" unique_id=2010000040]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, -0.1, -19)
+use_collision = true
+size = Vector3(80, 0.16, 0.6)
+material = ExtResource("5_pematang")
+
+[node name="PematangHoriz_Belakang_3" type="CSGBox3D" parent="PematangSawah" unique_id=2010000041]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, -0.1, -11)
+use_collision = true
+size = Vector3(80, 0.16, 0.6)
+material = ExtResource("5_pematang")
+
+[node name="PematangHoriz_Kiri_1" type="CSGBox3D" parent="PematangSawah" unique_id=2010000042]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, -0.1, -3)
+use_collision = true
+size = Vector3(28, 0.16, 0.6)
+material = ExtResource("5_pematang")
+
+[node name="PematangHoriz_Kanan_1" type="CSGBox3D" parent="PematangSawah" unique_id=2010000043]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.8, -0.1, -3)
+use_collision = true
+size = Vector3(28, 0.16, 0.6)
+material = ExtResource("5_pematang")
+
+[node name="PematangHoriz_Kiri_2" type="CSGBox3D" parent="PematangSawah" unique_id=2010000044]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, -0.1, 4.5)
+use_collision = true
+size = Vector3(28, 0.16, 0.6)
+material = ExtResource("5_pematang")
+
+[node name="PematangHoriz_Kanan_2" type="CSGBox3D" parent="PematangSawah" unique_id=2010000045]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.8, -0.1, 4.5)
+use_collision = true
+size = Vector3(28, 0.16, 0.6)
+material = ExtResource("5_pematang")
+
+[node name="PematangHoriz_Depan_1" type="CSGBox3D" parent="PematangSawah" unique_id=2010000046]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, -0.1, 25)
+use_collision = true
+size = Vector3(80, 0.16, 0.6)
+material = ExtResource("5_pematang")
+
+[node name="PematangHoriz_Depan_2" type="CSGBox3D" parent="PematangSawah" unique_id=2010000047]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, -0.1, 34)
+use_collision = true
+size = Vector3(80, 0.16, 0.6)
+material = ExtResource("5_pematang")
+
+[node name="TanamanHalaman" type="Node3D" parent="." unique_id=2010000048]
+
+[node name="Semak_1" parent="TanamanHalaman" instance=ExtResource("6_semak")]
+transform = Transform3D(1.15, 0, 0, 0, 1.15, 0, -0, 0, 1.15, -4.5, -0.05, 6.2)
+
+[node name="Semak_2" parent="TanamanHalaman" instance=ExtResource("6_semak")]
+transform = Transform3D(0.4309, 0, 0.8466, 0, 0.95, 0, -0.8466, 0, 0.4309, -5.8, -0.05, 5.5)
+
+[node name="Semak_3" parent="TanamanHalaman" instance=ExtResource("6_semak")]
+transform = Transform3D(-0.7945, 0, 1.091, 0, 1.35, 0, -1.091, 0, -0.7945, -8.6, -0.05, 10.6)
+
+[node name="Semak_4" parent="TanamanHalaman" instance=ExtResource("6_semak")]
+transform = Transform3D(-1.086, 0, -0.1735, 0, 1.1, 0, 0.1735, 0, -1.086, -8.6, -0.05, 8.2)
+
+[node name="Semak_5" parent="TanamanHalaman" instance=ExtResource("6_semak")]
+transform = Transform3D(-0.4303, 0, -1.332, 0, 1.4, 0, 1.332, 0, -0.4303, -8.6, -0.05, -9.6)
+
+[node name="Semak_6" parent="TanamanHalaman" instance=ExtResource("6_semak")]
+transform = Transform3D(0.9213, 0, -0.9172, 0, 1.3, 0, 0.9172, 0, 0.9213, 10, -0.05, 10.6)
+
+[node name="Semak_7" parent="TanamanHalaman" instance=ExtResource("6_semak")]
+transform = Transform3D(0.9977, 0, 0.3271, 0, 1.05, 0, -0.3271, 0, 0.9977, 10, -0.05, 7.6)
+
+[node name="Semak_8" parent="TanamanHalaman" instance=ExtResource("6_semak")]
+transform = Transform3D(0.2071, 0, 1.334, 0, 1.35, 0, -1.334, 0, 0.2071, 10, -0.05, -9.6)
+
+[node name="Semak_9" parent="TanamanHalaman" instance=ExtResource("6_semak")]
+transform = Transform3D(-0.73, 0, 0.5264, 0, 0.9, 0, -0.5264, 0, -0.73, 1.6, -0.05, 10.8)
+
+[node name="Semak_10" parent="TanamanHalaman" instance=ExtResource("6_semak")]
+transform = Transform3D(-1.023, 0, -0.5262, 0, 1.15, 0, 0.5262, 0, -1.023, -7.8, -0.05, -2)
+
+[node name="Sawah3DMultiMesh" type="MultiMeshInstance3D" parent="." unique_id=2010000049]
+script = ExtResource("7_sawah_script")
