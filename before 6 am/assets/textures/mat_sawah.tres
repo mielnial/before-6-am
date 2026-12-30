@@ -1,6 +1,6 @@
-[gd_resource type="StandardMaterial3D" format=3]
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://c5mpd132ixika"]
 
-[ext_resource type="Texture2D" path="res://assets/textures/sawah_padi.png" id="1_sawah"]
+[ext_resource type="Texture2D" uid="uid://j72ve5ytita0" path="res://assets/textures/sawah_padi.png" id="1_sawah"]
 
 [resource]
 albedo_texture = ExtResource("1_sawah")

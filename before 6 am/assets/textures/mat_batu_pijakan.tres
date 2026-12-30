@@ -1,6 +1,6 @@
-[gd_resource type="StandardMaterial3D" format=3]
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bqfiqurwrthtc"]
 
-[ext_resource type="Texture2D" path="res://assets/textures/concrete.png" id="1_conc"]
+[ext_resource type="Texture2D" uid="uid://drfe5qkb5ym8o" path="res://assets/textures/concrete.png" id="1_conc"]
 
 [resource]
 albedo_color = Color(0.62, 0.61, 0.58, 1)

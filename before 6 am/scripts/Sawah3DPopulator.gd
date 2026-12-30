@@ -6,6 +6,12 @@ extends MultiMeshInstance3D
 func _ready() -> void:
 	_populate()
 
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_EDITOR_PRE_SAVE:
+		multimesh = null
+	elif what == NOTIFICATION_EDITOR_POST_SAVE:
+		_populate()
+
 func _extract_mesh(node: Node) -> Mesh:
 	if node is MeshInstance3D and node.mesh != null:
 		return node.mesh
@@ -15,7 +21,21 @@ func _extract_mesh(node: Node) -> Mesh:
 			return m
 	return null
 
+func _is_on_pematang(x: float, z: float) -> bool:
+	for px in [-28.0, -19.0, -10.0, 11.8, 21.0, 30.0]:
+		if absf(x - px) < 0.55:
+			return true
+	for pz in [-28.0, -19.0, -11.0, 25.0, 34.0]:
+		if absf(z - pz) < 0.55:
+			return true
+	if x < -10.0 or x > 11.8:
+		for pz in [-3.0, 4.5]:
+			if absf(z - pz) < 0.55:
+				return true
+	return false
+
 func _populate() -> void:
+	cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	if padi_scene == null:
 		return
 	var temp := padi_scene.instantiate()
@@ -25,47 +45,31 @@ func _populate() -> void:
 		return
 
 	var mm := MultiMesh.new()
+	mm.instance_count = 0
 	mm.transform_format = MultiMesh.TRANSFORM_3D
 	mm.mesh = padi_mesh
 
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 20261230
 
-	# Petak sawah di kiri, kanan, belakang, dan seberang jalan desa (menghindari pematang)
-	var zones := [
-		Rect2(-27.2, -10.2, 7.4, 6.4),
-		Rect2(-27.2, -2.2, 7.4, 6.0),
-		Rect2(-27.2, 5.2, 7.4, 5.8),
-		Rect2(-18.2, -10.2, 7.4, 6.4),
-		Rect2(-18.2, -2.2, 7.4, 6.0),
-		Rect2(-18.2, 5.2, 7.4, 5.8),
-		Rect2(12.8, -10.2, 7.4, 6.4),
-		Rect2(12.8, -2.2, 7.4, 6.0),
-		Rect2(12.8, 5.2, 7.4, 5.8),
-		Rect2(21.8, -10.2, 7.4, 6.4),
-		Rect2(21.8, -2.2, 7.4, 6.0),
-		Rect2(21.8, 5.2, 7.4, 5.8),
-		Rect2(-9.2, -18.2, 19.8, 6.4),
-		Rect2(-9.2, -27.2, 19.8, 7.4),
-		Rect2(-18.2, 17.4, 15.0, 6.8),
-		Rect2(2.0, 17.4, 18.0, 6.8),
-	]
-
 	var transforms: Array[Transform3D] = []
-	var step := 0.55
-	for rect in zones:
-		var x: float = rect.position.x + 0.4
-		while x < rect.end.x - 0.3:
-			var z: float = rect.position.y + 0.4
-			while z < rect.end.y - 0.3:
-				var jx := x + rng.randf_range(-0.22, 0.22)
-				var jz := z + rng.randf_range(-0.22, 0.22)
-				var sc := rng.uniform(0.95, 1.38) if rng.has_method("uniform") else rng.randf_range(0.95, 1.38)
-				var ang := rng.randf_range(0.0, TAU)
+	var step := 1.0
+	var x := -18.5
+	while x <= 20.5:
+		var z := -18.5
+		while z <= 24.5:
+			# Lewati area halaman berpagar (-10.6..11.8, -11.2..12.2) & jalan desa (11.7..17.0)
+			var in_yard := (x > -10.6 and x < 11.8 and z > -11.2 and z < 12.2)
+			var on_road := (z > 11.7 and z < 17.1)
+			if not in_yard and not on_road and not _is_on_pematang(x, z):
+				var jx: float = x + rng.randf_range(-0.24, 0.24)
+				var jz: float = z + rng.randf_range(-0.24, 0.24)
+				var sc: float = rng.randf_range(0.95, 1.38)
+				var ang: float = rng.randf_range(0.0, TAU)
 				var basis := Basis(Vector3.UP, ang).scaled(Vector3(sc, sc * rng.randf_range(0.9, 1.15), sc))
 				transforms.append(Transform3D(basis, Vector3(jx, -0.15, jz)))
-				z += step
-			x += step
+			z += step
+		x += step
 
 	mm.instance_count = transforms.size()
 	for i in transforms.size():

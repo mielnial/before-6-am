@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://cmain0000001"]
 
-[ext_resource type="PackedScene" path="res://scenes/HouseShell.tscn" id="1_house"]
-[ext_resource type="PackedScene" path="res://scenes/Yard.tscn" id="2_yard"]
-[ext_resource type="PackedScene" path="res://assets/models/pohon_besar.glb" id="3_pohon_besar"]
-[ext_resource type="PackedScene" path="res://assets/models/keset.glb" id="5_keset"]
-[ext_resource type="Shader" path="res://assets/textures/sky_gunung.gdshader" id="4_sky_shader"]
+[ext_resource type="PackedScene" uid="uid://cepb8agcg2x6u" path="res://scenes/HouseShell.tscn" id="1_house"]
+[ext_resource type="PackedScene" uid="uid://dyard0000001" path="res://scenes/Yard.tscn" id="2_yard"]
+[ext_resource type="PackedScene" uid="uid://by10x3mjsfh0m" path="res://assets/models/pohon_besar.glb" id="3_pohon_besar"]
+[ext_resource type="Shader" uid="uid://ip6vntfqw6wp" path="res://assets/textures/sky_gunung.gdshader" id="4_sky_shader"]
+[ext_resource type="PackedScene" uid="uid://cgmgs2n7fdajb" path="res://assets/models/keset.glb" id="5_keset"]
 
 [sub_resource type="ShaderMaterial" id="SkyMat_Gunung"]
 shader = ExtResource("4_sky_shader")
@@ -20,17 +20,17 @@ sky_material = SubResource("SkyMat_Gunung")
 background_mode = 2
 sky = SubResource("Sky_Normal")
 
-[node name="Main" type="Node3D"]
+[node name="Main" type="Node3D" unique_id=1719989339]
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1464255524]
 environment = SubResource("Env_SkyOnly")
 
-[node name="HouseShell" parent="." instance=ExtResource("1_house")]
+[node name="HouseShell" parent="." unique_id=570833480 instance=ExtResource("1_house")]
 
-[node name="Yard" parent="." instance=ExtResource("2_yard")]
+[node name="Yard" parent="." unique_id=2056658641 instance=ExtResource("2_yard")]
 
-[node name="PohonBesarDepan" parent="." instance=ExtResource("3_pohon_besar")]
+[node name="PohonBesarDepan" parent="." unique_id=652566201 instance=ExtResource("3_pohon_besar")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.4, -0.05, 7.2)
 
-[node name="KesetWelcome" parent="." instance=ExtResource("5_keset")]
+[node name="KesetWelcome" parent="." unique_id=564848134 instance=ExtResource("5_keset")]
 transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 5.75)
