@@ -17,20 +17,20 @@ def buat_warna(nama, r, g, b, roughness=0.6):
 mat_ubin = buat_warna("UbinGudang", 0.55, 0.53, 0.49, roughness=0.5)
 mat_nat = buat_warna("NatGelap", 0.16, 0.15, 0.14, roughness=0.85)
 
-# 3. Alas nat (celah dasar ukuran 1.0m x 1.0m)
-bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 0, 0.01))
+# 3. Alas nat (ukuran 1.0m x 1.0m)
+bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 0, 0.008))
 alas = bpy.context.active_object
 alas.name = "AlasNat"
-alas.scale = (1.00, 1.00, 0.02)
+alas.scale = (1.00, 1.00, 0.016)
 alas.data.materials.append(mat_nat)
 
-# 4. 4 Keping ubin modular (2x2) di atas alas
-posisi = [(-0.245, -0.245), (0.245, -0.245), (-0.245, 0.245), (0.245, 0.245)]
+# 4. 4 Keping ubin modular (2x2) dengan nat lebih rapat
+posisi = [(-0.25, -0.25), (0.25, -0.25), (-0.25, 0.25), (0.25, 0.25)]
 for idx, (ux, uy) in enumerate(posisi):
-    bpy.ops.mesh.primitive_cube_add(size=1, location=(ux, uy, 0.032))
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(ux, uy, 0.024))
     ubin = bpy.context.active_object
     ubin.name = f"Ubin_{idx}"
-    ubin.scale = (0.47, 0.47, 0.025)
+    ubin.scale = (0.488, 0.488, 0.022)
     ubin.data.materials.append(mat_ubin)
 
 # 5. Auto-export ke GLB

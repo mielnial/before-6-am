@@ -1,10 +1,12 @@
-[gd_resource type="StandardMaterial3D" format=3 uid="uid://c5mpd132ixika"]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://c5mpd132ixika"]
 
-[ext_resource type="Texture2D" uid="uid://j72ve5ytita0" path="res://assets/textures/sawah_padi.png" id="1_sawah"]
+[ext_resource type="Shader" path="res://assets/textures/sawah_lumpur_air.gdshader" id="1_shader"]
 
 [resource]
-albedo_texture = ExtResource("1_sawah")
-roughness = 0.65
-uv1_scale = Vector3(0.4, 0.4, 0.4)
-uv1_triplanar = true
-uv1_world_triplanar = true
+render_priority = 0
+shader = ExtResource("1_shader")
+shader_parameter/warna_tanah_puncak = Color(0.29, 0.19, 0.12, 1)
+shader_parameter/warna_tanah_basah = Color(0.16, 0.1, 0.06, 1)
+shader_parameter/warna_air_sawah = Color(0.07, 0.1, 0.09, 1)
+shader_parameter/frekuensi_gundukan = 2.1
+shader_parameter/tinggi_air = 0.05

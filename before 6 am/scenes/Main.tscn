@@ -2,35 +2,57 @@
 
 [ext_resource type="PackedScene" uid="uid://cepb8agcg2x6u" path="res://scenes/HouseShell.tscn" id="1_house"]
 [ext_resource type="PackedScene" uid="uid://dyard0000001" path="res://scenes/Yard.tscn" id="2_yard"]
-[ext_resource type="PackedScene" uid="uid://by10x3mjsfh0m" path="res://assets/models/pohon_besar.glb" id="3_pohon_besar"]
+[ext_resource type="PackedScene" path="res://scenes/assets/pohon_besar.tscn" id="3_pohon_besar"]
 [ext_resource type="Shader" uid="uid://ip6vntfqw6wp" path="res://assets/textures/sky_gunung.gdshader" id="4_sky_shader"]
-[ext_resource type="PackedScene" uid="uid://cgmgs2n7fdajb" path="res://assets/models/keset.glb" id="5_keset"]
+[ext_resource type="Script" uid="uid://qxudc4hwat5q" path="res://scripts/DayNightLighting.cs" id="6_c01mt"]
+[ext_resource type="PackedScene" uid="uid://dprops000001" path="res://scenes/PropsLayout.tscn" id="6_props"]
 
 [sub_resource type="ShaderMaterial" id="SkyMat_Gunung"]
 shader = ExtResource("4_sky_shader")
-shader_parameter/sky_top_color = Color(0.28, 0.5, 0.8, 1)
-shader_parameter/sky_horizon_color = Color(0.65, 0.78, 0.88, 1)
-shader_parameter/ground_color = Color(0.08, 0.1, 0.08, 1)
+shader_parameter/sky_top_color = Color(0.101960786, 0.14117648, 0.2784314, 1)
+shader_parameter/sky_horizon_color = Color(0.8, 0.4392157, 0.25882354, 1)
+shader_parameter/ground_color = Color(0.14, 0.18, 0.14, 1)
 shader_parameter/night_mix = 0.0
 
-[sub_resource type="Sky" id="Sky_Normal"]
+[sub_resource type="Sky" id="Sky_Dusk"]
 sky_material = SubResource("SkyMat_Gunung")
 
-[sub_resource type="Environment" id="Env_SkyOnly"]
+[sub_resource type="Environment" id="Env_Main"]
 background_mode = 2
-sky = SubResource("Sky_Normal")
+sky = SubResource("Sky_Dusk")
+ambient_light_source = 3
+ambient_light_color = Color(0.55, 0.48, 0.58, 1)
+ambient_light_energy = 0.35
+tonemap_mode = 3
+tonemap_exposure = 1.05
+glow_enabled = true
+glow_intensity = 0.35
+fog_enabled = true
+fog_light_color = Color(0.56078434, 0.41960785, 0.4, 1)
+fog_density = 0.008
+fog_sky_affect = 0.35
 
-[node name="Main" type="Node3D" unique_id=1719989339]
+[node name="Main" type="Node3D" unique_id=880466871]
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1464255524]
-environment = SubResource("Env_SkyOnly")
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1033874265]
+environment = SubResource("Env_Main")
 
-[node name="HouseShell" parent="." unique_id=570833480 instance=ExtResource("1_house")]
+[node name="HouseShell" parent="." unique_id=1663789051 instance=ExtResource("1_house")]
 
-[node name="Yard" parent="." unique_id=2056658641 instance=ExtResource("2_yard")]
+[node name="Yard" parent="." unique_id=184171994 instance=ExtResource("2_yard")]
 
-[node name="PohonBesarDepan" parent="." unique_id=652566201 instance=ExtResource("3_pohon_besar")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.4, -0.05, 7.2)
+[node name="PropsLayout" parent="." unique_id=1145843483 instance=ExtResource("6_props")]
 
-[node name="KesetWelcome" parent="." unique_id=564848134 instance=ExtResource("5_keset")]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 5.75)
+[node name="PohonBesarDepan" parent="." unique_id=1028754967 instance=ExtResource("3_pohon_besar")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5049148, -0.05, 9.916576)
+
+[node name="SunLight" type="DirectionalLight3D" parent="." unique_id=1269003562]
+transform = Transform3D(0.7880108, -0.23063084, 0.5708314, 0, 0.92718387, 0.37460658, -0.6156615, -0.29519403, 0.7306309, 0, 0, 0)
+light_color = Color(1, 0.74509805, 0.53333336, 1)
+light_energy = 1.15
+shadow_enabled = true
+
+[node name="DayNightLighting" type="Node" parent="." unique_id=1312420385 node_paths=PackedStringArray("SunLight", "WorldEnv")]
+script = ExtResource("6_c01mt")
+SunLight = NodePath("../SunLight")
+WorldEnv = NodePath("../WorldEnvironment")
