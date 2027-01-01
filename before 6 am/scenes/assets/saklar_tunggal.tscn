@@ -1,6 +1,10 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://de4vaw8ilny63"]
 
-[ext_resource type="Script" path="res://scripts/assets/SaklarTunggalAsset.cs" id="1_script"]
+[ext_resource type="Script" uid="uid://b845jwkt47puo" path="res://scripts/assets/SaklarTunggalAsset.cs" id="1_script"]
+[ext_resource type="Script" uid="uid://ri0wdw0nq3fo" path="res://scripts/InteractableSwitch.cs" id="2_hednt"]
 
-[node name="SaklarTunggalAsset" type="Node3D"]
+[node name="SaklarTunggalAsset" type="Node3D" unique_id=478865866]
 script = ExtResource("1_script")
+
+[node name="SwitchInteractable" type="Node3D" parent="." unique_id=95845684]
+script = ExtResource("2_hednt")

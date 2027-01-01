@@ -2,10 +2,11 @@
 
 [ext_resource type="PackedScene" uid="uid://cepb8agcg2x6u" path="res://scenes/HouseShell.tscn" id="1_house"]
 [ext_resource type="PackedScene" uid="uid://dyard0000001" path="res://scenes/Yard.tscn" id="2_yard"]
-[ext_resource type="PackedScene" path="res://scenes/assets/pohon_besar.tscn" id="3_pohon_besar"]
 [ext_resource type="Shader" uid="uid://ip6vntfqw6wp" path="res://assets/textures/sky_gunung.gdshader" id="4_sky_shader"]
 [ext_resource type="Script" uid="uid://qxudc4hwat5q" path="res://scripts/DayNightLighting.cs" id="6_c01mt"]
 [ext_resource type="PackedScene" uid="uid://dprops000001" path="res://scenes/PropsLayout.tscn" id="6_props"]
+[ext_resource type="Script" uid="uid://dmj8h65uy6efk" path="res://scripts/PlayerHotbar.cs" id="7_jlsqs"]
+[ext_resource type="PackedScene" uid="uid://w3di3j8p6k1c" path="res://scenes/Player.tscn" id="7_nxtc6"]
 
 [sub_resource type="ShaderMaterial" id="SkyMat_Gunung"]
 shader = ExtResource("4_sky_shader")
@@ -21,16 +22,19 @@ sky_material = SubResource("SkyMat_Gunung")
 background_mode = 2
 sky = SubResource("Sky_Dusk")
 ambient_light_source = 3
-ambient_light_color = Color(0.55, 0.48, 0.58, 1)
-ambient_light_energy = 0.35
+ambient_light_color = Color(0.30588236, 0.32941177, 0.43137255, 1)
+ambient_light_energy = 0.07
 tonemap_mode = 3
-tonemap_exposure = 1.05
+tonemap_exposure = 0.8
 glow_enabled = true
 glow_intensity = 0.35
 fog_enabled = true
-fog_light_color = Color(0.56078434, 0.41960785, 0.4, 1)
-fog_density = 0.008
-fog_sky_affect = 0.35
+fog_light_color = Color(0.09411765, 0.10980392, 0.15686275, 1)
+fog_density = 0.025
+fog_sky_affect = 0.5
+adjustment_enabled = true
+adjustment_contrast = 1.1
+adjustment_saturation = 0.78
 
 [node name="Main" type="Node3D" unique_id=880466871]
 
@@ -43,9 +47,6 @@ environment = SubResource("Env_Main")
 
 [node name="PropsLayout" parent="." unique_id=1145843483 instance=ExtResource("6_props")]
 
-[node name="PohonBesarDepan" parent="." unique_id=1028754967 instance=ExtResource("3_pohon_besar")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5049148, -0.05, 9.916576)
-
 [node name="SunLight" type="DirectionalLight3D" parent="." unique_id=1269003562]
 transform = Transform3D(0.7880108, -0.23063084, 0.5708314, 0, 0.92718387, 0.37460658, -0.6156615, -0.29519403, 0.7306309, 0, 0, 0)
 light_color = Color(1, 0.74509805, 0.53333336, 1)
@@ -56,3 +57,9 @@ shadow_enabled = true
 script = ExtResource("6_c01mt")
 SunLight = NodePath("../SunLight")
 WorldEnv = NodePath("../WorldEnvironment")
+
+[node name="Player" parent="." unique_id=1758279743 instance=ExtResource("7_nxtc6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3, 0.05, 8.974924)
+
+[node name="PlayerHotbar" type="Node" parent="." unique_id=1683820374]
+script = ExtResource("7_jlsqs")

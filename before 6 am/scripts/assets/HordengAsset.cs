@@ -18,15 +18,15 @@ namespace Before6AM.Assets
 			AddBox(this, "Bracket_Kiri", -0.46f, 0.025f, 0, 0.02f, 0.05f, 0.025f, matRel);
 			AddBox(this, "Bracket_Kanan", 0.46f, 0.025f, 0, 0.02f, 0.05f, 0.025f, matRel);
 
-			BuildPanel("PanelKiri", -0.51f, -0.26f, -0.51f, matKain, matKainLipat, matRel);
-			BuildPanel("PanelKanan", 0.26f, 0.51f, 0.51f, matKain, matKainLipat, matRel);
+			BuildPanel("PanelKiri", -0.51f, -0.01f, -0.51f, matKain, matKainLipat, matRel);
+			BuildPanel("PanelKanan", 0.01f, 0.51f, 0.51f, matKain, matKainLipat, matRel);
 		}
 
 		private void BuildPanel(string name, float xStart, float xEnd, float pivotX, Material matKain, Material matLipat, Material matRel)
 		{
 			var panel = new Node3D { Name = name, Position = BPos(pivotX, 0, 0) };
 			AddChild(panel);
-			int count = 5;
+			int count = 8;
 			float step = (xEnd - xStart) / count;
 			for (int i = 0; i < count; i++)
 			{

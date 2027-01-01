@@ -1,6 +1,10 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://scripts/assets/HordengAsset.cs" id="1_script"]
+[ext_resource type="Script" path="res://scripts/InteractableCurtain.cs" id="2_curtain"]
 
 [node name="HordengAsset" type="Node3D"]
 script = ExtResource("1_script")
+
+[node name="CurtainInteractable" type="Node3D" parent="."]
+script = ExtResource("2_curtain")

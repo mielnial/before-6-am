@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://w3di3j8p6k1c"]
+
+[ext_resource type="Script" uid="uid://cwc3vos34diwg" path="res://scripts/PlayerController.cs" id="1_p0vlq"]
+[ext_resource type="Script" uid="uid://mssllf5d0wu8" path="res://scripts/InteractionController.cs" id="2_v6fml"]
+[ext_resource type="Script" path="res://scripts/PlayerHotbar.cs" id="3_hotbar"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_jw0cd"]
+radius = 0.28
+height = 1.75
+
+[node name="Player" type="CharacterBody3D" unique_id=1758279743]
+script = ExtResource("1_p0vlq")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=983383292]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.875, 0)
+shape = SubResource("CapsuleShape3D_jw0cd")
+
+[node name="Head" type="Node3D" parent="." unique_id=1028543943]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Head" unique_id=779657065]
+current = true
+
+[node name="InteractRay" type="RayCast3D" parent="Head/Camera3D" unique_id=2053947654]
+target_position = Vector3(0, 0, -2.5)
+collide_with_areas = true
+
+[node name="PlayerHotbar" type="Node" parent="." unique_id=1457102678]
+script = ExtResource("3_hotbar")
+
+[node name="InteractionController" type="Node" parent="." unique_id=1457102677 node_paths=PackedStringArray("Ray", "Hotbar")]
+script = ExtResource("2_v6fml")
+Ray = NodePath("../Head/Camera3D/InteractRay")
+Hotbar = NodePath("../PlayerHotbar")

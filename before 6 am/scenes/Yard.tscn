@@ -7,13 +7,16 @@
 [ext_resource type="Material" uid="uid://c4yu3cthljm8u" path="res://assets/textures/mat_pematang.tres" id="5_pematang"]
 
 [sub_resource type="BoxShape3D" id="BoxShape_PagarPanjang"]
-size = Vector3(21.4, 1.4, 0.25)
+size = Vector3(20.45, 1.4, 0.25)
+
+[sub_resource type="BoxShape3D" id="BoxShape_PagarSamping"]
+size = Vector3(22.1, 1.4, 0.25)
 
 [sub_resource type="BoxShape3D" id="BoxShape_PagarPendek"]
-size = Vector3(4.8, 1.4, 0.25)
+size = Vector3(7.22, 1.4, 0.25)
 
 [sub_resource type="BoxShape3D" id="BoxShape_PagarDepanKanan"]
-size = Vector3(11.737402, 1.4, 0.25)
+size = Vector3(11.61, 1.4, 0.25)
 
 [sub_resource type="BoxShape3D" id="BoxShape_BatasJalanSamping"]
 size = Vector3(5, 2.5, 0.25)
@@ -192,23 +195,23 @@ transform = Transform3D(-5.2453668e-08, 0, 1, 0, 1, 0, -1.2, 0, -4.371139e-08, 1
 [node name="PagarCollision" type="StaticBody3D" parent="." unique_id=2010000014]
 
 [node name="ColBelakang" type="CollisionShape3D" parent="PagarCollision" unique_id=2010000015]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0.65, -10.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.675, 0.65, -10.5)
 shape = SubResource("BoxShape_PagarPanjang")
 
 [node name="ColKiri" type="CollisionShape3D" parent="PagarCollision" unique_id=2010000016]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -9.5, 0.65, 0.5)
-shape = SubResource("BoxShape_PagarPanjang")
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -9.5, 0.65, 0.525)
+shape = SubResource("BoxShape_PagarSamping")
 
 [node name="ColKanan" type="CollisionShape3D" parent="PagarCollision" unique_id=2010000017]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 10.9, 0.65, 0.5)
-shape = SubResource("BoxShape_PagarPanjang")
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 10.9, 0.65, 0.525)
+shape = SubResource("BoxShape_PagarSamping")
 
 [node name="ColDepanKiri" type="CollisionShape3D" parent="PagarCollision" unique_id=2010000018]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.1, 0.65, 11.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.89, 0.65, 11.5)
 shape = SubResource("BoxShape_PagarPendek")
 
 [node name="ColDepanKanan" type="CollisionShape3D" parent="PagarCollision" unique_id=2010000019]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.131299, 0.65, 11.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.145, 0.65, 11.5)
 shape = SubResource("BoxShape_PagarDepanKanan")
 
 [node name="ColBatasJalanKiri" type="CollisionShape3D" parent="PagarCollision" unique_id=2010000020]

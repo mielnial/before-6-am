@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://brgadja3i4pi8" path="res://assets/models/kasur.glb" id="1_kasur"]
 [ext_resource type="PackedScene" uid="uid://bx2178bfmtb7w" path="res://assets/models/lemari.glb" id="2_lemari"]
 [ext_resource type="PackedScene" uid="uid://cm8yoi3luwwth" path="res://assets/models/kursi.glb" id="3_kursi"]
-[ext_resource type="PackedScene" uid="uid://b6c1vyjne57cb" path="res://assets/models/meja.glb" id="4_meja"]
+[ext_resource type="PackedScene" path="res://scenes/assets/meja.tscn" id="4_meja"]
 [ext_resource type="PackedScene" uid="uid://d5yuabk817vm" path="res://assets/models/radio.glb" id="5_radio"]
 [ext_resource type="PackedScene" uid="uid://dbei1oj62c1jw" path="res://assets/models/tong_sampah.glb" id="6_tong"]
 [ext_resource type="PackedScene" uid="uid://bumeoqdx84g0y" path="res://assets/models/ubin_gudang.glb" id="8_ubin"]
@@ -32,9 +32,16 @@
 [ext_resource type="PackedScene" path="res://scenes/assets/pintu_kabinet.tscn" id="48_pintu_kabinet"]
 [ext_resource type="PackedScene" path="res://scenes/assets/hordeng.tscn" id="53_hordeng"]
 [ext_resource type="PackedScene" path="res://scenes/assets/laci.tscn" id="54_laci"]
+[ext_resource type="Script" uid="uid://bltmt1q2aegur" path="res://scripts/InteractableDoor.cs" id="55_door"]
+[ext_resource type="Script" uid="uid://v6gjg1o31nr" path="res://scripts/InteractableDrawer.cs" id="56_drawer"]
+[ext_resource type="PackedScene" path="res://assets/models/jam_besar.glb" id="57_jam_besar"]
+[ext_resource type="Script" path="res://scripts/GrandfatherClock.cs" id="58_clock"]
 
 [sub_resource type="BoxShape3D" id="Shape_SofaL"]
 size = Vector3(2.6, 0.85, 0.85)
+
+[sub_resource type="BoxShape3D" id="Shape_JamBesar"]
+size = Vector3(0.86, 2.25, 0.48)
 
 [sub_resource type="BoxShape3D" id="Shape_SofaL_Arm"]
 size = Vector3(1.65, 0.85, 0.85)
@@ -140,13 +147,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 0, -6.78)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.63, 0, -6.72)
 
 [node name="KitchenKanan_Dapur" parent="Furnitur" unique_id=-1284967175 instance=ExtResource("22_kitchen_kanan")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -0.17, 0, -4.6)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -0.17, 0, -4.2)
 
 [node name="ShowerBox_KamarMandi" parent="Furnitur" unique_id=-1284967195 instance=ExtResource("12_shower")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.85, 0, -6.37)
+transform = Transform3D(-0.026176963, 0, -0.99965733, 0, 1, 0, 0.99965733, 0, -0.026176963, 1.0816612, 0, -6.5483184)
 
 [node name="Bathtub_KamarMandi" parent="Furnitur" unique_id=-1284967194 instance=ExtResource("13_bathtub")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 0, -6.48)
+transform = Transform3D(0.89, 0, 0, 0, 1, 0, 0, 0, 1, 2.779783, 0, -6.48)
 
 [node name="Wastafel_KamarMandi" parent="Furnitur" unique_id=-1284967193 instance=ExtResource("14_wastafel")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 3.55, 0, -3.75)
@@ -179,16 +186,20 @@ transform = Transform3D(0, 0, 1, 0, 1, 0, -1.35, 0, 0, 4.26, 0.035, -3.75)
 transform = Transform3D(3.915, 0, 0, 0, 1.35, 0, 0, 0, 1.45, 3.311071, 0, -8.14127)
 
 [node name="Meja_Teras" parent="Furnitur" unique_id=1739600677 instance=ExtResource("4_meja")]
-transform = Transform3D(1.12, 0, 0, 0, 0.85, 0, 0, 0, 1.05, 5.8, 0, 3)
+transform = Transform3D(1.12, 0, 0, 0, 0.85, 0, 0, 0, 1.05, 5.8, 0, 4.1)
 
 [node name="Kursi_Teras_1" parent="Furnitur" unique_id=691602519 instance=ExtResource("3_kursi")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6, 0, 2.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6, 0, 3.3)
 
 [node name="Kursi_Teras_2" parent="Furnitur" unique_id=995121125 instance=ExtResource("3_kursi")]
-transform = Transform3D(-1, 0, 1.2246e-16, 0, 1, 0, -1.2246e-16, 0, -1, 5.6, 0, 3.8)
+transform = Transform3D(-1, 0, 1.2246e-16, 0, 1, 0, -1.2246e-16, 0, -1, 5.6, 0, 4.9)
 
 [node name="Kulkas_Dapur" parent="Furnitur" unique_id=-1284967086 instance=ExtResource("45_kulkas")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -0.17, 0, -5.95)
+
+[node name="JamBesar_RuangTengah" parent="Furnitur" unique_id=-1284967035 instance=ExtResource("57_jam_besar")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -5.94, 0, -0.2)
+script = ExtResource("58_clock")
 
 [node name="LimaRadio" type="Node3D" parent="." unique_id=-1284967293]
 
@@ -205,7 +216,7 @@ transform = Transform3D(-0.25882, 0, -0.96593, 0, 1, 0, 0.96593, 0, -0.25882, 3.
 transform = Transform3D(-0.8152599, 0, -0.5791029, 0, 1, 0, 0.5791029, 0, -0.8152599, 3.4922721, 0.88674265, 5.6980276)
 
 [node name="Radio_Teras" parent="LimaRadio" unique_id=415532238 instance=ExtResource("5_radio")]
-transform = Transform3D(0.96593, 0, -0.25882, 0, 1, 0, 0.25882, 0, 0.96593, 6.25, 0.642, 3)
+transform = Transform3D(0.96593, 0, -0.25882, 0, 1, 0, 0.25882, 0, 0.96593, 6.25, 0.642, 4.1)
 
 [node name="Radio_Gudang" parent="LimaRadio" unique_id=1526883495 instance=ExtResource("5_radio")]
 transform = Transform3D(0.96593, 0, 0.25882, 0, 1, 0, -0.25882, 0, 0.96593, 5.505, 0.738, -6.6)
@@ -256,7 +267,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 3, -3.4)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
 light_color = Color(0.95, 0.78, 0.58, 1)
 light_energy = 1.15
-shadow_enabled = true
+shadow_enabled = false
 omni_range = 7.0
 omni_attenuation = 1.15
 
@@ -278,7 +289,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 3, -4.5)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
 light_color = Color(0.78, 0.88, 0.85, 1)
 light_energy = 0.95
-shadow_enabled = true
+shadow_enabled = false
 omni_attenuation = 1.15
 
 [node name="ModelLampu_KamarTidur" parent="LampuRuangan" unique_id=1366253024 instance=ExtResource("24_lampu_tanam")]
@@ -288,7 +299,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 3, 3.3)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
 light_color = Color(0.95, 0.78, 0.58, 1)
 light_energy = 1.15
-shadow_enabled = true
+shadow_enabled = false
 omni_range = 7.0
 omni_attenuation = 1.15
 
@@ -299,7 +310,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.7, 2.9100301, -3.4)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
 light_color = Color(0.88, 0.75, 0.58, 1)
 light_energy = 0.8
-shadow_enabled = true
+shadow_enabled = false
 omni_attenuation = 1.2
 
 [node name="ModelLampu_Teras" parent="LampuRuangan" unique_id=1312639709 instance=ExtResource("24_lampu_tanam")]
@@ -320,7 +331,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7214134, 3, -0.649882)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
 light_color = Color(0.88, 0.75, 0.58, 1)
 light_energy = 0.8
-shadow_enabled = true
+shadow_enabled = false
 omni_attenuation = 1.2
 
 [node name="ModelLampu_Kanopi_1" parent="LampuRuangan" unique_id=-1284967157 instance=ExtResource("24_lampu_tanam")]
@@ -355,6 +366,17 @@ light_energy = 0.9
 shadow_enabled = true
 omni_range = 4.5
 omni_attenuation = 1.15
+
+[node name="ModelLampu_Kanopi_4" parent="LampuRuangan" unique_id=-1284967033 instance=ExtResource("24_lampu_tanam")]
+transform = Transform3D(0.990268, -0.139173, 0, 0.139173, 0.990268, 0, 0, 0, 1, -1.325, 3.82, -7.5)
+
+[node name="Lampu_Kanopi_4" type="OmniLight3D" parent="LampuRuangan/ModelLampu_Kanopi_4" unique_id=1209153402]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+light_color = Color(0.95, 0.78, 0.58, 1)
+light_energy = 2.2
+shadow_enabled = true
+omni_range = 7.5
+omni_attenuation = 1.0
 
 [node name="PropsCollision" type="StaticBody3D" parent="." unique_id=-1284967283]
 
@@ -419,15 +441,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.73, 0.52, -6.72)
 shape = SubResource("Shape_KitchenSink")
 
 [node name="Col_KitchenKanan_Dapur" type="CollisionShape3D" parent="PropsCollision" unique_id=-1284967172]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -0.17, 0.92, -4.6)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -0.17, 0.92, -4.2)
 shape = SubResource("Shape_KitchenKanan")
 
 [node name="Col_ShowerBox_KamarMandi" type="CollisionShape3D" parent="PropsCollision" unique_id=-1284967192]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.85, 1.1, -6.37)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0074064, 1.1, -6.37)
 shape = SubResource("Shape_Shower")
 
 [node name="Col_Bathtub_KamarMandi" type="CollisionShape3D" parent="PropsCollision" unique_id=-1284967191]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 0.35, -6.56)
+transform = Transform3D(0.89, 0, 0, 0, 0.89, 0, 0, 0, 0.89, 2.7641861, 0.35, -6.4181237)
 shape = SubResource("Shape_Bathtub")
 
 [node name="Col_Wastafel_KamarMandi" type="CollisionShape3D" parent="PropsCollision" unique_id=-1284967190]
@@ -471,16 +493,20 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2888522, 0.8, -8.241087)
 shape = SubResource("Shape_TongBesar")
 
 [node name="Col_Meja_Teras" type="CollisionShape3D" parent="PropsCollision" unique_id=-1284967267]
-transform = Transform3D(1.12, 0, 0, 0, 0.85, 0, 0, 0, 1.05, 5.8, 0.3315, 3)
+transform = Transform3D(1.12, 0, 0, 0, 0.85, 0, 0, 0, 1.05, 5.8, 0.3315, 4.1)
 shape = SubResource("Shape_Meja")
 
 [node name="Col_Kursi_Teras_1" type="CollisionShape3D" parent="PropsCollision" unique_id=-1284967266]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6, 0.47, 2.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6, 0.47, 3.3)
 shape = SubResource("Shape_Kursi")
 
 [node name="Col_Kursi_Teras_2" type="CollisionShape3D" parent="PropsCollision" unique_id=-1284967265]
-transform = Transform3D(-1, 0, 1.2246e-16, 0, 1, 0, -1.2246e-16, 0, -1, 5.6, 0.47, 3.8)
+transform = Transform3D(-1, 0, 1.2246e-16, 0, 1, 0, -1.2246e-16, 0, -1, 5.6, 0.47, 4.9)
 shape = SubResource("Shape_Kursi")
+
+[node name="Col_JamBesar" type="CollisionShape3D" parent="PropsCollision" unique_id=-1284967034]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -5.94, 1.125, -0.2)
+shape = SubResource("Shape_JamBesar")
 
 [node name="BarangPajangan" type="Node3D" parent="." unique_id=-1284967146]
 
@@ -547,98 +573,329 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.74, 0.08, -6.68)
 [node name="TV_Tamu" parent="BarangPajangan" unique_id=-1284967113 instance=ExtResource("33_tv")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -0.68, 0.61, 3.4)
 
-[node name="PintuLemariKaca_Kiri" parent="BarangPajangan" unique_id=-1284967104 instance=ExtResource("37_pintu_kaca")]
+[node name="PintuLemariKaca_Kiri_Pivot" type="Node3D" parent="BarangPajangan" unique_id=-1284969000]
 transform = Transform3D(0, 0, -1.05, 0, 1.2, 0, 1.35, 0, 0, -0.886, 1.68, 0.703)
+script = ExtResource("55_door")
+OpenAngleDeg = -95.0
+HingeOffsetX = 0.0
+DoorWidth = 0.6
+DoorHeight = 1.16
+BodyCenterX = 0.3
+BodyCenterY = 0.0
 
-[node name="PintuLemariKaca_Kanan" parent="BarangPajangan" unique_id=-1284967103 instance=ExtResource("37_pintu_kaca")]
+[node name="PintuLemariKaca_Kiri" parent="BarangPajangan/PintuLemariKaca_Kiri_Pivot" unique_id=-1284967104 instance=ExtResource("37_pintu_kaca")]
+
+[node name="PintuLemariKaca_Kanan_Pivot" type="Node3D" parent="BarangPajangan" unique_id=-1284969001]
 transform = Transform3D(0, 0, -1.05, 0, -1.2, 0, -1.35, 0, 0, -0.886, 1.68, 2.337)
+script = ExtResource("55_door")
+OpenAngleDeg = -95.0
+HingeOffsetX = 0.0
+DoorWidth = 0.6
+DoorHeight = 1.16
+BodyCenterX = 0.3
+BodyCenterY = 0.0
 
-[node name="PintuLemariPiring_1" parent="BarangPajangan" unique_id=-1284967102 instance=ExtResource("48_pintu_kabinet")]
+[node name="PintuLemariKaca_Kanan" parent="BarangPajangan/PintuLemariKaca_Kanan_Pivot" unique_id=-1284967103 instance=ExtResource("37_pintu_kaca")]
+
+[node name="PintuLemariPiring_1_Pivot" type="Node3D" parent="BarangPajangan" unique_id=-1284969002]
 transform = Transform3D(0.96, 0, 0, 0, 0.77, 0, 0, 0, 1, -5.66, 0.35, -6.54)
+script = ExtResource("55_door")
+OpenAngleDeg = -95.0
+HingeOffsetX = 0.0
+DoorWidth = 0.54
+DoorHeight = 0.7
+BodyCenterX = 0.27
+BodyCenterY = 0.0
 
-[node name="PintuLemariPiring_2" parent="BarangPajangan" unique_id=-1284967101 instance=ExtResource("48_pintu_kabinet")]
+[node name="PintuLemariPiring_1" parent="BarangPajangan/PintuLemariPiring_1_Pivot" unique_id=-1284967102 instance=ExtResource("48_pintu_kabinet")]
+
+[node name="PintuLemariPiring_2_Pivot" type="Node3D" parent="BarangPajangan" unique_id=-1284969003]
 transform = Transform3D(0.96, 0, 0, 0, 0.77, 0, 0, 0, 1, -5.12, 0.35, -6.54)
+script = ExtResource("55_door")
+OpenAngleDeg = -95.0
+HingeOffsetX = 0.0
+DoorWidth = 0.54
+DoorHeight = 0.7
+BodyCenterX = 0.27
+BodyCenterY = 0.0
 
-[node name="PintuLemariPiring_3" parent="BarangPajangan" unique_id=-1284967100 instance=ExtResource("48_pintu_kabinet")]
+[node name="PintuLemariPiring_2" parent="BarangPajangan/PintuLemariPiring_2_Pivot" unique_id=-1284967101 instance=ExtResource("48_pintu_kabinet")]
+
+[node name="PintuLemariPiring_3_Pivot" type="Node3D" parent="BarangPajangan" unique_id=-1284969004]
 transform = Transform3D(-0.96, 0, 0, 0, -0.77, 0, 0, 0, 1, -4.08, 0.35, -6.54)
+script = ExtResource("55_door")
+OpenAngleDeg = -95.0
+HingeOffsetX = 0.0
+DoorWidth = 0.54
+DoorHeight = 0.7
+BodyCenterX = 0.27
+BodyCenterY = 0.0
 
-[node name="PintuLemariPiring_4" parent="BarangPajangan" unique_id=-1284967099 instance=ExtResource("48_pintu_kabinet")]
+[node name="PintuLemariPiring_3" parent="BarangPajangan/PintuLemariPiring_3_Pivot" unique_id=-1284967100 instance=ExtResource("48_pintu_kabinet")]
+
+[node name="PintuLemariPiring_4_Pivot" type="Node3D" parent="BarangPajangan" unique_id=-1284969005]
 transform = Transform3D(-0.96, 0, 0, 0, -0.77, 0, 0, 0, 1, -3.54, 0.35, -6.54)
+script = ExtResource("55_door")
+OpenAngleDeg = -95.0
+HingeOffsetX = 0.0
+DoorWidth = 0.54
+DoorHeight = 0.7
+BodyCenterX = 0.27
+BodyCenterY = 0.0
 
-[node name="PintuKacaLemariPiring_Kiri" parent="BarangPajangan" unique_id=-1284967038 instance=ExtResource("37_pintu_kaca")]
+[node name="PintuLemariPiring_4" parent="BarangPajangan/PintuLemariPiring_4_Pivot" unique_id=-1284967099 instance=ExtResource("48_pintu_kabinet")]
+
+[node name="PintuKacaLemariPiring_Kiri_Pivot" type="Node3D" parent="BarangPajangan" unique_id=-1284969006]
 transform = Transform3D(1.716, 0, 0, 0, 1.16, 0, 0, 0, 1, -5.64, 1.552, -6.62)
+script = ExtResource("55_door")
+OpenAngleDeg = -95.0
+HingeOffsetX = 0.0
+DoorWidth = 0.6
+DoorHeight = 1.16
+BodyCenterX = 0.3
+BodyCenterY = 0.0
 
-[node name="PintuKacaLemariPiring_Kanan" parent="BarangPajangan" unique_id=-1284967037 instance=ExtResource("37_pintu_kaca")]
+[node name="PintuKacaLemariPiring_Kiri" parent="BarangPajangan/PintuKacaLemariPiring_Kiri_Pivot" unique_id=-1284967038 instance=ExtResource("37_pintu_kaca")]
+
+[node name="PintuKacaLemariPiring_Kanan_Pivot" type="Node3D" parent="BarangPajangan" unique_id=-1284969007]
 transform = Transform3D(-1.716, 0, 0, 0, -1.16, 0, 0, 0, 1, -3.56, 1.552, -6.62)
+script = ExtResource("55_door")
+OpenAngleDeg = -95.0
+HingeOffsetX = 0.0
+DoorWidth = 0.6
+DoorHeight = 1.16
+BodyCenterX = 0.3
+BodyCenterY = 0.0
 
-[node name="PintuTV_Kiri" parent="BarangPajangan" unique_id=-1284967098 instance=ExtResource("48_pintu_kabinet")]
+[node name="PintuKacaLemariPiring_Kanan" parent="BarangPajangan/PintuKacaLemariPiring_Kanan_Pivot" unique_id=-1284967037 instance=ExtResource("37_pintu_kaca")]
+
+[node name="PintuTV_Kiri_Pivot" type="Node3D" parent="BarangPajangan" unique_id=-1284969008]
 transform = Transform3D(0, 0, -1, 0, 0.51, 0, 0.91, 0, 0, -0.88, 0.39, 2.64)
+script = ExtResource("55_door")
+OpenAngleDeg = -95.0
+HingeOffsetX = 0.0
+DoorWidth = 0.54
+DoorHeight = 0.7
+BodyCenterX = 0.27
+BodyCenterY = 0.0
 
-[node name="PintuTV_Kanan" parent="BarangPajangan" unique_id=-1284967097 instance=ExtResource("48_pintu_kabinet")]
+[node name="PintuTV_Kiri" parent="BarangPajangan/PintuTV_Kiri_Pivot" unique_id=-1284967098 instance=ExtResource("48_pintu_kabinet")]
+
+[node name="PintuTV_Kanan_Pivot" type="Node3D" parent="BarangPajangan" unique_id=-1284969009]
 transform = Transform3D(0, 0, -1, 0, -0.51, 0, -0.91, 0, 0, -0.88, 0.39, 4.16)
+script = ExtResource("55_door")
+OpenAngleDeg = -95.0
+HingeOffsetX = 0.0
+DoorWidth = 0.54
+DoorHeight = 0.7
+BodyCenterX = 0.27
+BodyCenterY = 0.0
 
-[node name="Laci_LemariKaca_1" parent="BarangPajangan" unique_id=-1284967046 instance=ExtResource("54_laci")]
+[node name="PintuTV_Kanan" parent="BarangPajangan/PintuTV_Kanan_Pivot" unique_id=-1284967097 instance=ExtResource("48_pintu_kabinet")]
+
+[node name="Laci_LemariKaca_1_Pivot" type="Node3D" parent="BarangPajangan" unique_id=-1284969100]
 transform = Transform3D(0, 0, -1.05, 0, 1.55, 0, 1.42, 0, 0, -0.886, 0.714, 1.095)
+script = ExtResource("56_drawer")
 
-[node name="Laci_LemariKaca_2" parent="BarangPajangan" unique_id=-1284967045 instance=ExtResource("54_laci")]
+[node name="Laci_LemariKaca_1" parent="BarangPajangan/Laci_LemariKaca_1_Pivot" unique_id=-1284967046 instance=ExtResource("54_laci")]
+
+[node name="Laci_LemariKaca_2_Pivot" type="Node3D" parent="BarangPajangan" unique_id=-1284969101]
 transform = Transform3D(0, 0, -1.05, 0, 1.55, 0, 1.42, 0, 0, -0.886, 0.294, 1.095)
+script = ExtResource("56_drawer")
 
-[node name="Laci_LemariKaca_3" parent="BarangPajangan" unique_id=-1284967044 instance=ExtResource("54_laci")]
+[node name="Laci_LemariKaca_2" parent="BarangPajangan/Laci_LemariKaca_2_Pivot" unique_id=-1284967045 instance=ExtResource("54_laci")]
+
+[node name="Laci_LemariKaca_3_Pivot" type="Node3D" parent="BarangPajangan" unique_id=-1284969102]
 transform = Transform3D(0, 0, -1.05, 0, 1.55, 0, 1.42, 0, 0, -0.886, 0.714, 1.945)
+script = ExtResource("56_drawer")
 
-[node name="Laci_LemariKaca_4" parent="BarangPajangan" unique_id=-1284967043 instance=ExtResource("54_laci")]
+[node name="Laci_LemariKaca_3" parent="BarangPajangan/Laci_LemariKaca_3_Pivot" unique_id=-1284967044 instance=ExtResource("54_laci")]
+
+[node name="Laci_LemariKaca_4_Pivot" type="Node3D" parent="BarangPajangan" unique_id=-1284969103]
 transform = Transform3D(0, 0, -1.05, 0, 1.55, 0, 1.42, 0, 0, -0.886, 0.294, 1.945)
+script = ExtResource("56_drawer")
 
-[node name="Laci_LemariPiring_1" parent="BarangPajangan" unique_id=-1284967042 instance=ExtResource("54_laci")]
+[node name="Laci_LemariKaca_4" parent="BarangPajangan/Laci_LemariKaca_4_Pivot" unique_id=-1284967043 instance=ExtResource("54_laci")]
+
+[node name="Laci_LemariPiring_1_Pivot" type="Node3D" parent="BarangPajangan" unique_id=-1284969104]
 transform = Transform3D(0.96, 0, 0, 0, 0.78, 0, 0, 0, 1, -5.41, 0.735, -6.54)
+script = ExtResource("56_drawer")
 
-[node name="Laci_LemariPiring_2" parent="BarangPajangan" unique_id=-1284967041 instance=ExtResource("54_laci")]
+[node name="Laci_LemariPiring_1" parent="BarangPajangan/Laci_LemariPiring_1_Pivot" unique_id=-1284967042 instance=ExtResource("54_laci")]
+
+[node name="Laci_LemariPiring_2_Pivot" type="Node3D" parent="BarangPajangan" unique_id=-1284969105]
 transform = Transform3D(0.96, 0, 0, 0, 0.78, 0, 0, 0, 1, -4.87, 0.735, -6.54)
+script = ExtResource("56_drawer")
 
-[node name="Laci_LemariPiring_3" parent="BarangPajangan" unique_id=-1284967040 instance=ExtResource("54_laci")]
+[node name="Laci_LemariPiring_2" parent="BarangPajangan/Laci_LemariPiring_2_Pivot" unique_id=-1284967041 instance=ExtResource("54_laci")]
+
+[node name="Laci_LemariPiring_3_Pivot" type="Node3D" parent="BarangPajangan" unique_id=-1284969106]
 transform = Transform3D(0.96, 0, 0, 0, 0.78, 0, 0, 0, 1, -4.33, 0.735, -6.54)
+script = ExtResource("56_drawer")
 
-[node name="Laci_LemariPiring_4" parent="BarangPajangan" unique_id=-1284967039 instance=ExtResource("54_laci")]
+[node name="Laci_LemariPiring_3" parent="BarangPajangan/Laci_LemariPiring_3_Pivot" unique_id=-1284967040 instance=ExtResource("54_laci")]
+
+[node name="Laci_LemariPiring_4_Pivot" type="Node3D" parent="BarangPajangan" unique_id=-1284969107]
 transform = Transform3D(0.96, 0, 0, 0, 0.78, 0, 0, 0, 1, -3.79, 0.735, -6.54)
+script = ExtResource("56_drawer")
 
-[node name="PintuKulkas_Atas" parent="BarangPajangan" unique_id=-1284967085 instance=ExtResource("46_pintu_kulkas")]
-transform = Transform3D(0, 0, -1, 0, 0.54, 0, 1, 0, 0, -0.51, 1.54, -6.3)
+[node name="Laci_LemariPiring_4" parent="BarangPajangan/Laci_LemariPiring_4_Pivot" unique_id=-1284967039 instance=ExtResource("54_laci")]
 
-[node name="PintuKulkas_Bawah" parent="BarangPajangan" unique_id=-1284967084 instance=ExtResource("46_pintu_kulkas")]
-transform = Transform3D(0, 0, -1, 0, 1.18, 0, 1, 0, 0, -0.51, 0.66, -6.3)
+[node name="PintuKulkas_Atas_Pivot" type="Node3D" parent="BarangPajangan" unique_id=-1284969010]
+transform = Transform3D(0, 0, -1, 0, 0.54, 0, -1, 0, 0, -0.51, 1.54, -5.6)
+script = ExtResource("55_door")
+OpenAngleDeg = -95.0
+HingeOffsetX = 0.0
+DoorWidth = 0.7
+DoorHeight = 1.0
+BodyCenterX = 0.35
+BodyCenterY = 0.0
 
-[node name="PintuSink_1" parent="BarangPajangan" unique_id=-1284967080 instance=ExtResource("48_pintu_kabinet")]
-transform = Transform3D(0.78, 0, 0, 0, 1.03, 0, 0, 0, 1, -2.26, 0.42, -6.42)
+[node name="PintuKulkas_Atas" parent="BarangPajangan/PintuKulkas_Atas_Pivot" unique_id=-1284967085 instance=ExtResource("46_pintu_kulkas")]
 
-[node name="PintuSink_2" parent="BarangPajangan" unique_id=-1284967079 instance=ExtResource("48_pintu_kabinet")]
-transform = Transform3D(0.78, 0, 0, 0, 1.03, 0, 0, 0, 1, -1.84, 0.42, -6.42)
+[node name="PintuKulkas_Bawah_Pivot" type="Node3D" parent="BarangPajangan" unique_id=-1284969011]
+transform = Transform3D(0, 0, -1, 0, 1.18, 0, -1, 0, 0, -0.51, 0.66, -5.6)
+script = ExtResource("55_door")
+OpenAngleDeg = -95.0
+HingeOffsetX = 0.0
+DoorWidth = 0.7
+DoorHeight = 1.0
+BodyCenterX = 0.35
+BodyCenterY = 0.0
 
-[node name="PintuSink_3" parent="BarangPajangan" unique_id=-1284967078 instance=ExtResource("48_pintu_kabinet")]
-transform = Transform3D(0.78, 0, 0, 0, 1.03, 0, 0, 0, 1, -1.42, 0.42, -6.42)
+[node name="PintuKulkas_Bawah" parent="BarangPajangan/PintuKulkas_Bawah_Pivot" unique_id=-1284967084 instance=ExtResource("46_pintu_kulkas")]
 
-[node name="PintuSink_4" parent="BarangPajangan" unique_id=-1284967077 instance=ExtResource("48_pintu_kabinet")]
-transform = Transform3D(0.78, 0, 0, 0, 1.03, 0, 0, 0, 1, -1, 0.42, -6.42)
+[node name="PintuSink_1_Pivot" type="Node3D" parent="BarangPajangan" unique_id=-1284969012]
+transform = Transform3D(0.78, 0, 0, 0, 1.1, 0, 0, 0, 1, -2.26, 0.46, -6.42)
+script = ExtResource("55_door")
+OpenAngleDeg = -95.0
+HingeOffsetX = 0.0
+DoorWidth = 0.54
+DoorHeight = 0.7
+BodyCenterX = 0.27
+BodyCenterY = 0.0
 
-[node name="PintuKabBawah_1" parent="BarangPajangan" unique_id=-1284967076 instance=ExtResource("48_pintu_kabinet")]
-transform = Transform3D(0, 0, -1, 0, 1.03, 0, 1.12, 0, 0, -0.48, 0.42, -5.5)
+[node name="PintuSink_1" parent="BarangPajangan/PintuSink_1_Pivot" unique_id=-1284967080 instance=ExtResource("48_pintu_kabinet")]
 
-[node name="PintuKabBawah_2" parent="BarangPajangan" unique_id=-1284967075 instance=ExtResource("48_pintu_kabinet")]
-transform = Transform3D(0, 0, -1, 0, 1.03, 0, 1.12, 0, 0, -0.48, 0.42, -4.89)
+[node name="PintuSink_2_Pivot" type="Node3D" parent="BarangPajangan" unique_id=-1284969013]
+transform = Transform3D(0.78, 0, 0, 0, 1.1, 0, 0, 0, 1, -1.84, 0.46, -6.42)
+script = ExtResource("55_door")
+OpenAngleDeg = -95.0
+HingeOffsetX = 0.0
+DoorWidth = 0.54
+DoorHeight = 0.7
+BodyCenterX = 0.27
+BodyCenterY = 0.0
 
-[node name="PintuKabBawah_3" parent="BarangPajangan" unique_id=-1284967074 instance=ExtResource("48_pintu_kabinet")]
-transform = Transform3D(0, 0, -1, 0, 1.03, 0, 1.12, 0, 0, -0.48, 0.42, -4.28)
+[node name="PintuSink_2" parent="BarangPajangan/PintuSink_2_Pivot" unique_id=-1284967079 instance=ExtResource("48_pintu_kabinet")]
 
-[node name="PintuKabBawah_4" parent="BarangPajangan" unique_id=-1284967073 instance=ExtResource("48_pintu_kabinet")]
-transform = Transform3D(0, 0, -1, 0, 1.03, 0, 1.12, 0, 0, -0.48, 0.42, -3.67)
+[node name="PintuSink_3_Pivot" type="Node3D" parent="BarangPajangan" unique_id=-1284969014]
+transform = Transform3D(0.78, 0, 0, 0, 1.1, 0, 0, 0, 1, -1.42, 0.46, -6.42)
+script = ExtResource("55_door")
+OpenAngleDeg = -95.0
+HingeOffsetX = 0.0
+DoorWidth = 0.54
+DoorHeight = 0.7
+BodyCenterX = 0.27
+BodyCenterY = 0.0
 
-[node name="PintuKabAtas_1" parent="BarangPajangan" unique_id=-1284967072 instance=ExtResource("48_pintu_kabinet")]
-transform = Transform3D(0, 0, -1, 0, 0.94, 0, 1.05, 0, 0, -0.26, 2.02, -5.57)
+[node name="PintuSink_3" parent="BarangPajangan/PintuSink_3_Pivot" unique_id=-1284967078 instance=ExtResource("48_pintu_kabinet")]
 
-[node name="PintuKabAtas_2" parent="BarangPajangan" unique_id=-1284967071 instance=ExtResource("48_pintu_kabinet")]
-transform = Transform3D(0, 0, -1, 0, 0.94, 0, 1, 0, 0, -0.26, 2.02, -4.16)
+[node name="PintuSink_4_Pivot" type="Node3D" parent="BarangPajangan" unique_id=-1284969015]
+transform = Transform3D(0.78, 0, 0, 0, 1.1, 0, 0, 0, 1, -1, 0.46, -6.42)
+script = ExtResource("55_door")
+OpenAngleDeg = -95.0
+HingeOffsetX = 0.0
+DoorWidth = 0.54
+DoorHeight = 0.7
+BodyCenterX = 0.27
+BodyCenterY = 0.0
 
-[node name="PintuKabAtas_3" parent="BarangPajangan" unique_id=-1284967070 instance=ExtResource("48_pintu_kabinet")]
-transform = Transform3D(0, 0, -1, 0, 0.94, 0, 1, 0, 0, -0.26, 2.02, -3.61)
+[node name="PintuSink_4" parent="BarangPajangan/PintuSink_4_Pivot" unique_id=-1284967077 instance=ExtResource("48_pintu_kabinet")]
+
+[node name="PintuKabBawah_1_Pivot" type="Node3D" parent="BarangPajangan" unique_id=-1284969016]
+transform = Transform3D(0, 0, -1, 0, 1.1, 0, 1.12, 0, 0, -0.48, 0.46, -5.1)
+script = ExtResource("55_door")
+OpenAngleDeg = -95.0
+HingeOffsetX = 0.0
+DoorWidth = 0.54
+DoorHeight = 0.7
+BodyCenterX = 0.27
+BodyCenterY = 0.0
+
+[node name="PintuKabBawah_1" parent="BarangPajangan/PintuKabBawah_1_Pivot" unique_id=-1284967076 instance=ExtResource("48_pintu_kabinet")]
+
+[node name="PintuKabBawah_2_Pivot" type="Node3D" parent="BarangPajangan" unique_id=-1284969017]
+transform = Transform3D(0, 0, -1, 0, 1.1, 0, 1.12, 0, 0, -0.48, 0.46, -4.49)
+script = ExtResource("55_door")
+OpenAngleDeg = -95.0
+HingeOffsetX = 0.0
+DoorWidth = 0.54
+DoorHeight = 0.7
+BodyCenterX = 0.27
+BodyCenterY = 0.0
+
+[node name="PintuKabBawah_2" parent="BarangPajangan/PintuKabBawah_2_Pivot" unique_id=-1284967075 instance=ExtResource("48_pintu_kabinet")]
+
+[node name="PintuKabBawah_3_Pivot" type="Node3D" parent="BarangPajangan" unique_id=-1284969018]
+transform = Transform3D(0, 0, -1, 0, 1.1, 0, 1.12, 0, 0, -0.48, 0.46, -3.88)
+script = ExtResource("55_door")
+OpenAngleDeg = -95.0
+HingeOffsetX = 0.0
+DoorWidth = 0.54
+DoorHeight = 0.7
+BodyCenterX = 0.27
+BodyCenterY = 0.0
+
+[node name="PintuKabBawah_3" parent="BarangPajangan/PintuKabBawah_3_Pivot" unique_id=-1284967074 instance=ExtResource("48_pintu_kabinet")]
+
+[node name="PintuKabBawah_4_Pivot" type="Node3D" parent="BarangPajangan" unique_id=-1284969019]
+transform = Transform3D(0, 0, -1, 0, 1.1, 0, 1.12, 0, 0, -0.48, 0.46, -3.27)
+script = ExtResource("55_door")
+OpenAngleDeg = -95.0
+HingeOffsetX = 0.0
+DoorWidth = 0.54
+DoorHeight = 0.7
+BodyCenterX = 0.27
+BodyCenterY = 0.0
+
+[node name="PintuKabBawah_4" parent="BarangPajangan/PintuKabBawah_4_Pivot" unique_id=-1284967073 instance=ExtResource("48_pintu_kabinet")]
+
+[node name="PintuKabAtas_1_Pivot" type="Node3D" parent="BarangPajangan" unique_id=-1284969020]
+transform = Transform3D(0, 0, -1, 0, 0.94, 0, 1.05, 0, 0, -0.26, 2.02, -5.17)
+script = ExtResource("55_door")
+OpenAngleDeg = -95.0
+HingeOffsetX = 0.0
+DoorWidth = 0.54
+DoorHeight = 0.7
+BodyCenterX = 0.27
+BodyCenterY = 0.0
+
+[node name="PintuKabAtas_1" parent="BarangPajangan/PintuKabAtas_1_Pivot" unique_id=-1284967072 instance=ExtResource("48_pintu_kabinet")]
+
+[node name="PintuKabAtas_2_Pivot" type="Node3D" parent="BarangPajangan" unique_id=-1284969021]
+transform = Transform3D(0, 0, -1, 0, 0.94, 0, 1, 0, 0, -0.26, 2.02, -3.76)
+script = ExtResource("55_door")
+OpenAngleDeg = -95.0
+HingeOffsetX = 0.0
+DoorWidth = 0.54
+DoorHeight = 0.7
+BodyCenterX = 0.27
+BodyCenterY = 0.0
+
+[node name="PintuKabAtas_2" parent="BarangPajangan/PintuKabAtas_2_Pivot" unique_id=-1284967071 instance=ExtResource("48_pintu_kabinet")]
+
+[node name="PintuKabAtas_3_Pivot" type="Node3D" parent="BarangPajangan" unique_id=-1284969022]
+transform = Transform3D(0, 0, -1, 0, 0.94, 0, 1, 0, 0, -0.26, 2.02, -3.21)
+script = ExtResource("55_door")
+OpenAngleDeg = -95.0
+HingeOffsetX = 0.0
+DoorWidth = 0.54
+DoorHeight = 0.7
+BodyCenterX = 0.27
+BodyCenterY = 0.0
+
+[node name="PintuKabAtas_3" parent="BarangPajangan/PintuKabAtas_3_Pivot" unique_id=-1284967070 instance=ExtResource("48_pintu_kabinet")]
 
 [node name="Hordeng_Bathtub" parent="BarangPajangan" unique_id=-1284967066 instance=ExtResource("53_hordeng")]
 transform = Transform3D(2.14, 0, 0, 0, 2.68, 0, 0, 0, 1, 2.59, 2.75, -5.8)
@@ -652,16 +909,19 @@ transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -0.425, 1.25, 4.64)
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -0.425, 1.25, 4.77)
 
 [node name="Saklar_RuangMakan" parent="SaklarLampu" unique_id=-1284967055 instance=ExtResource("43_saklar_tunggal")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -0.425, 1.25, 4.9)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0.175, 1.25, -2.28)
 
 [node name="Saklar_Dapur" parent="SaklarLampu" unique_id=-1284967054 instance=ExtResource("43_saklar_tunggal")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -0.425, 1.25, 5.03)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0.175, 1.25, -2.41)
 
 [node name="Saklar_Teras" parent="SaklarLampu" unique_id=-1284967053 instance=ExtResource("43_saklar_tunggal")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -0.425, 1.25, 5.16)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.45, 1.25, 0.475)
 
 [node name="Saklar_KamarTidur" parent="SaklarLampu" unique_id=-1284967094 instance=ExtResource("43_saklar_tunggal")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.56, 1.25, 0.625)
 
 [node name="Saklar_KamarMandi" parent="SaklarLampu" unique_id=-1284967093 instance=ExtResource("43_saklar_tunggal")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 2.68, 1.25, -2.125)
+
+[node name="Saklar_Gudang" parent="SaklarLampu" unique_id=-1284967092 instance=ExtResource("43_saklar_tunggal")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 3.95, 1.25, -1.35)
